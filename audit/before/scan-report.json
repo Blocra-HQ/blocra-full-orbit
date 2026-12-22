@@ -1,0 +1,841 @@
+[
+ {
+  "route": "/",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/",
+  "secs": 7.9,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Dashboard",
+  "buttons": 7,
+  "height": 8039,
+  "text": "Dashboard Sign in This is the live network Figures are for the latest ledger and refresh on their own. Switch chain in the sidebar, or press Ctrl K to search. Hover a chart to see exact values. Stellar XLM Ledger #66,134,839 07:53:16 PM \u2022 Updating... Total Transactions 225 In latest ledger Active Users 225 Unique senders Operations 535 In the latest ledger Fees 0.0459 XLM Paid in the",
+  "shot": "dark-390-home.jpg"
+ },
+ {
+  "route": "/auth",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/auth",
+  "secs": 7.2,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 3,
+  "h1": "Stellar analytics you can prove.",
+  "buttons": 6,
+  "height": 844,
+  "text": "BlocRA Welcome back Sign in to keep dashboards with your account. Sign in Create account Email Password Forgot password? Sign in or Continue with Freighter (Stellar wallet) Continue without an account",
+  "shot": "dark-390-auth.jpg"
+ },
+ {
+  "route": "/docs",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/docs",
+  "secs": 7.7,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 4,
+  "h1": "Documentation",
+  "buttons": 12,
+  "height": 10494,
+  "text": "Documentation Sign in Getting started How it fits together Network dashboard Contract Analysis Traction reports Verifying reports Queries & dashboards Account & wallet Settings & your RPC Where the data comes from Command line (CLI) API Keyboard shortcuts FAQ Getting started BlocRA is blockchain analytics built Stellar first. It collects every Stellar ledger, so you can watch the network live, se",
+  "shot": "dark-390-docs.jpg"
+ },
+ {
+  "route": "/profile",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/profile",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Profile",
+  "buttons": 5,
+  "height": 844,
+  "text": "Profile Sign in You're not signed in Sign in to save queries and dashboards and to set up your profile. Everything else works without an account. Sign in or create an account Explore first",
+  "shot": "dark-390-profile.jpg"
+ },
+ {
+  "route": "/query",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/query",
+  "secs": 7.5,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 18,
+  "h1": "Query Editor",
+  "buttons": 37,
+  "height": 1540,
+  "text": "Query Editor Sign in Start from a sample Pick a sample on the Samples tab, press Run (Ctrl+Enter), then switch the results to Chart. Save a query to reuse it, or add it to a dashboard. Tables Samples Saved Click a name to insert it. Data stored stellar: 9 ledgers, 07:52 PM\u201307:53 PM blocks One row per stored block or ledger. Every Stellar ledger is collected; other chains are sampled wheneve",
+  "shot": "dark-390-query.jpg"
+ },
+ {
+  "route": "/library",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/library",
+  "secs": 7.4,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Library",
+  "buttons": 14,
+  "height": 976,
+  "text": "Library Sign in All 0 Queries 0 Dashboards 0 Query Dashboard Your library is empty Saved queries and dashboards appear here. This is how they come together: 1. Write a query Start from a sample in the Query Editor and run it. 2. Save it Saved queries live in this browser and show up here. 3. Build a dashboard Turn queries into charts and KPIs, and save it. Signed out, everything is kept in",
+  "shot": "dark-390-library.jpg"
+ },
+ {
+  "route": "/admin",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/admin",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "",
+  "buttons": 1,
+  "height": 844,
+  "text": "Admin Login Login",
+  "shot": "dark-390-admin.jpg"
+ },
+ {
+  "route": "/contract-events-eda",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/contract-events-eda",
+  "secs": 7.4,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 4,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Contract Analysis",
+  "buttons": 22,
+  "height": 2077,
+  "text": "Contract Analysis Sign in Analyze a contract in seconds Pick one of the most active contracts below, or paste a Soroban contract id (it starts with C) and press Analyze. Add more contracts to compare them. Contract address Name (optional) Compare another contract Analyze CSV JSON Most active contracts this week Click one to analyze it. 1 Contract CBGSBK\u2026KKY3 Farming / staking harvest 134 accou",
+  "shot": "dark-390-contract-events-eda.jpg"
+ },
+ {
+  "route": "/settings",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/settings",
+  "secs": 7.2,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Settings",
+  "buttons": 12,
+  "height": 844,
+  "text": "Settings Sign in Account Security Wallet Appearance Data & display Network & RPC Help & feedback Account Sign in to manage your account Use an email and password, or the wallet button at the top to sign in with Freighter. Sign in or create an account",
+  "shot": "dark-390-settings.jpg"
+ },
+ {
+  "route": "/verify-report",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/verify-report",
+  "secs": 7.4,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 4,
+  "h1": "Verify Report",
+  "buttons": 6,
+  "height": 1237,
+  "text": "Verify Report Sign in Got a report from a project? Drop the .md or .json file below. If even one number was changed, the check fails. Build Download Publish Verify Drop a report file, or click to choose .md and .json reports are checked against BlocRA's signature. Any file, PDF and DOCX included, is looked up in the registry on Stellar testnet. The file never leaves your browser. No report yet?",
+  "shot": "dark-390-verify-report.jpg"
+ },
+ {
+  "route": "/reports",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/reports",
+  "secs": 7.3,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Reports",
+  "buttons": 33,
+  "height": 2337,
+  "text": "Reports Sign in How to get a report Pick Contract or Asset and a time frame, then click a project in the leaderboard or paste its id. The downloaded .md and .json are signed, so anyone can check them on the Verify page. Build Download Publish Verify Build a report Usage of a Soroban contract or Stellar asset, computed and signed by BlocRA from mainnet ledgers. Subject Contract Asset Time fra",
+  "shot": "dark-390-reports.jpg"
+ },
+ {
+  "route": "/builder",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/builder",
+  "secs": 7.3,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Dashboard Builder",
+  "buttons": 13,
+  "height": 1004,
+  "text": "Dashboard Builder Sign in Add widget Export Preview Save Start your dashboard Each widget is a query shown as a chart, a number or a table. It refreshes with new ledgers. Stellar Network Pulse A ready 12-widget dashboard of live network activity. From a sample Ready-made Stellar queries, one click each. From your queries Save one in the Query Editor first. From a contract Analyze one, the",
+  "shot": "dark-390-builder.jpg"
+ },
+ {
+  "route": "/data-explorer",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/data-explorer",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 44,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Data Explorer",
+  "buttons": 10,
+  "height": 981,
+  "text": "Data Explorer The blocks, transactions and operations stored in BlocRA's analytics database, newest first. Refresh stellar: 9 ledgers, 07:52 PM\u201307:53 PM Blocks / ledgers Transactions Operations stellar Blocks / ledgers stellar: 9 ledgers, 07:52 PM\u201307:53 PM stored. block_number timestamp transaction_count successful_txs failed_txs unique_senders operation_count total_fees fee_unit 66,134,840 12",
+  "shot": "dark-390-data-explorer.jpg"
+ },
+ {
+  "route": "/this-does-not-exist",
+  "width": 390,
+  "theme": "dark",
+  "url_after": "/this-does-not-exist",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Page Not Found",
+  "buttons": 2,
+  "height": 844,
+  "text": "404 Page Not Found The page you're looking for doesn't exist or has been moved. Home Go Back",
+  "shot": "dark-390-this-does-not-exist.jpg"
+ },
+ {
+  "route": "/",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/",
+  "secs": 7.3,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Dashboard",
+  "buttons": 7,
+  "height": 4874,
+  "text": "Dashboard Live Stellar network activity Search\u2026 Ctrl K Sign in This is the live network Figures are for the latest ledger and refresh on their own. Switch chain in the sidebar, or press Ctrl K to search. Hover a chart to see exact values. Stellar XLM Ledger #66,134,840 \u2022 07:53:21 PM \u2022 Updating... Total Transactions 502 In latest ledger Active Users 502 Unique senders Operations 402 In",
+  "shot": "dark-768-home.jpg"
+ },
+ {
+  "route": "/auth",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/auth",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 3,
+  "h1": "Stellar analytics you can prove.",
+  "buttons": 6,
+  "height": 900,
+  "text": "BlocRA Welcome back Sign in to keep dashboards with your account. Sign in Create account Email Password Forgot password? Sign in or Continue with Freighter (Stellar wallet) Continue without an account",
+  "shot": "dark-768-auth.jpg"
+ },
+ {
+  "route": "/docs",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/docs",
+  "secs": 8.0,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 5,
+  "h1": "Documentation",
+  "buttons": 12,
+  "height": 6734,
+  "text": "Documentation How BlocRA works and how to use every part of it Search\u2026 Ctrl K Sign in Getting started How it fits together Network dashboard Contract Analysis Traction reports Verifying reports Queries & dashboards Account & wallet Settings & your RPC Where the data comes from Command line (CLI) API Keyboard shortcuts FAQ Getting started BlocRA is blockchain analytics built Stellar first. It co",
+  "shot": "dark-768-docs.jpg"
+ },
+ {
+  "route": "/profile",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/profile",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Profile",
+  "buttons": 5,
+  "height": 900,
+  "text": "Profile Search\u2026 Ctrl K Sign in You're not signed in Sign in to save queries and dashboards and to set up your profile. Everything else works without an account. Sign in or create an account Explore first",
+  "shot": "dark-768-profile.jpg"
+ },
+ {
+  "route": "/query",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/query",
+  "secs": 7.2,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 18,
+  "h1": "Query Editor",
+  "buttons": 37,
+  "height": 1528,
+  "text": "Query Editor SQL over every collected Stellar ledger, plus sampled blocks from other chains Search\u2026 Ctrl K Sign in Start from a sample Pick a sample on the Samples tab, press Run (Ctrl+Enter), then switch the results to Chart. Save a query to reuse it, or add it to a dashboard. Tables Samples Saved Click a name to insert it. Data stored stellar: 9 ledgers, 07:52 PM\u201307:53 PM blocks One row",
+  "shot": "dark-768-query.jpg"
+ },
+ {
+  "route": "/library",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/library",
+  "secs": 7.2,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Library",
+  "buttons": 14,
+  "height": 900,
+  "text": "Library Your saved queries and dashboards Search\u2026 Ctrl K Sign in All 0 Queries 0 Dashboards 0 Query Dashboard Your library is empty Saved queries and dashboards appear here. This is how they come together: 1. Write a query Start from a sample in the Query Editor and run it. 2. Save it Saved queries live in this browser and show up here. 3. Build a dashboard Turn queries into charts and KP",
+  "shot": "dark-768-library.jpg"
+ },
+ {
+  "route": "/admin",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/admin",
+  "secs": 7.0,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "",
+  "buttons": 1,
+  "height": 900,
+  "text": "Admin Login Login",
+  "shot": "dark-768-admin.jpg"
+ },
+ {
+  "route": "/contract-events-eda",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/contract-events-eda",
+  "secs": 7.2,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Contract Analysis",
+  "buttons": 22,
+  "height": 1359,
+  "text": "Contract Analysis Events, users and activity of Stellar contracts Search\u2026 Ctrl K Sign in Analyze a contract in seconds Pick one of the most active contracts below, or paste a Soroban contract id (it starts with C) and press Analyze. Add more contracts to compare them. Contract address Name (optional) Compare another contract Analyze CSV JSON Most active contracts this week Click one to analyz",
+  "shot": "dark-768-contract-events-eda.jpg"
+ },
+ {
+  "route": "/settings",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/settings",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Settings",
+  "buttons": 12,
+  "height": 900,
+  "text": "Settings Your account and how BlocRA works for you Search\u2026 Ctrl K Sign in Account Security Wallet Appearance Data & display Network & RPC Help & feedback Account Sign in to manage your account Use an email and password, or the wallet button at the top to sign in with Freighter. Sign in or create an account",
+  "shot": "dark-768-settings.jpg"
+ },
+ {
+  "route": "/verify-report",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/verify-report",
+  "secs": 7.3,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 4,
+  "h1": "Verify Report",
+  "buttons": 6,
+  "height": 1149,
+  "text": "Verify Report Check that a BlocRA report is authentic and unchanged Search\u2026 Ctrl K Sign in Got a report from a project? Drop the .md or .json file below. If even one number was changed, the check fails. 1. Build Pick a project and a time frame 2. Download Signed .md or .json file 3. Publish Optional record on Stellar 4. Verify Anyone checks the file Drop a report file, or click to choose .md a",
+  "shot": "dark-768-verify-report.jpg"
+ },
+ {
+  "route": "/reports",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/reports",
+  "secs": 7.5,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Reports",
+  "buttons": 33,
+  "height": 2228,
+  "text": "Reports Verifiable Stellar traction reports Search\u2026 Ctrl K Sign in How to get a report Pick Contract or Asset and a time frame, then click a project in the leaderboard or paste its id. The downloaded .md and .json are signed, so anyone can check them on the Verify page. 1. Build Pick a project and a time frame 2. Download Signed .md or .json file 3. Publish Optional record on Stellar 4. Verify",
+  "shot": "dark-768-reports.jpg"
+ },
+ {
+  "route": "/builder",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/builder",
+  "secs": 7.2,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Dashboard Builder",
+  "buttons": 13,
+  "height": 900,
+  "text": "Dashboard Builder Turn queries into charts, KPIs and tables Search\u2026 Ctrl K Sign in Add widget Export Preview Save Start your dashboard Each widget is a query shown as a chart, a number or a table. It refreshes with new ledgers. Stellar Network Pulse A ready 12-widget dashboard of live network activity. From a sample Ready-made Stellar queries, one click each. From your queries Save one in",
+  "shot": "dark-768-builder.jpg"
+ },
+ {
+  "route": "/data-explorer",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/data-explorer",
+  "secs": 7.2,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Data Explorer",
+  "buttons": 10,
+  "height": 929,
+  "text": "Data Explorer The blocks, transactions and operations stored in BlocRA's analytics database, newest first. Refresh stellar: 9 ledgers, 07:52 PM\u201307:53 PM Blocks / ledgers Transactions Operations stellar Blocks / ledgers stellar: 9 ledgers, 07:52 PM\u201307:53 PM stored. block_number timestamp transaction_count successful_txs failed_txs unique_senders operation_count total_fees fee_unit 66,134,840 12",
+  "shot": "dark-768-data-explorer.jpg"
+ },
+ {
+  "route": "/this-does-not-exist",
+  "width": 768,
+  "theme": "dark",
+  "url_after": "/this-does-not-exist",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Page Not Found",
+  "buttons": 2,
+  "height": 900,
+  "text": "404 Page Not Found The page you're looking for doesn't exist or has been moved. Home Go Back",
+  "shot": "dark-768-this-does-not-exist.jpg"
+ },
+ {
+  "route": "/",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/",
+  "secs": 7.8,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Dashboard",
+  "buttons": 5,
+  "height": 3793,
+  "text": "Dashboard Live Stellar network activity Search\u2026 Ctrl K Sign in This is the live network Figures are for the latest ledger and refresh on their own. Switch chain in the sidebar, or press Ctrl K to search. Hover a chart to see exact values. Stellar XLM Ledger #66,134,840 \u2022 07:53:21 PM \u2022 Updating... Total Transactions 502 In latest ledger Active Users 502 Unique senders Operations 402 In",
+  "shot": "dark-1440-home.jpg"
+ },
+ {
+  "route": "/auth",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/auth",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 3,
+  "h1": "Stellar analytics you can prove.",
+  "buttons": 6,
+  "height": 900,
+  "text": "Welcome back Sign in to keep dashboards with your account. Sign in Create account Email Password Forgot password? Sign in or Continue with Freighter (Stellar wallet) Continue without an account",
+  "shot": "dark-1440-auth.jpg"
+ },
+ {
+  "route": "/docs",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/docs",
+  "secs": 8.5,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 5,
+  "h1": "Documentation",
+  "buttons": 24,
+  "height": 6421,
+  "text": "Documentation How BlocRA works and how to use every part of it Search\u2026 Ctrl K Sign in CONTENTS Getting started How it fits together Network dashboard Contract Analysis Traction reports Verifying reports Queries & dashboards Account & wallet Settings & your RPC Where the data comes from Command line (CLI) API Keyboard shortcuts FAQ Getting started BlocRA is blockchain analytics built Stellar f",
+  "shot": "dark-1440-docs.jpg"
+ },
+ {
+  "route": "/profile",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/profile",
+  "secs": 7.2,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Profile",
+  "buttons": 3,
+  "height": 900,
+  "text": "Profile Search\u2026 Ctrl K Sign in You're not signed in Sign in to save queries and dashboards and to set up your profile. Everything else works without an account. Sign in or create an account Explore first",
+  "shot": "dark-1440-profile.jpg"
+ },
+ {
+  "route": "/query",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/query",
+  "secs": 7.4,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 18,
+  "h1": "Query Editor",
+  "buttons": 35,
+  "height": 1011,
+  "text": "Query Editor SQL over every collected Stellar ledger, plus sampled blocks from other chains Search\u2026 Ctrl K Sign in Start from a sample Pick a sample on the Samples tab, press Run (Ctrl+Enter), then switch the results to Chart. Save a query to reuse it, or add it to a dashboard. Tables Samples Saved Click a name to insert it. Data stored stellar: 9 ledgers, 07:52 PM\u201307:53 PM blocks One row",
+  "shot": "dark-1440-query.jpg"
+ },
+ {
+  "route": "/library",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/library",
+  "secs": 7.4,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Library",
+  "buttons": 12,
+  "height": 900,
+  "text": "Library Your saved queries and dashboards Search\u2026 Ctrl K Sign in All 0 Queries 0 Dashboards 0 Query Dashboard Your library is empty Saved queries and dashboards appear here. This is how they come together: 1. Write a query Start from a sample in the Query Editor and run it. 2. Save it Saved queries live in this browser and show up here. 3. Build a dashboard Turn queries into charts and KP",
+  "shot": "dark-1440-library.jpg"
+ },
+ {
+  "route": "/admin",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/admin",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "",
+  "buttons": 1,
+  "height": 900,
+  "text": "Admin Login Login",
+  "shot": "dark-1440-admin.jpg"
+ },
+ {
+  "route": "/contract-events-eda",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/contract-events-eda",
+  "secs": 7.5,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Contract Analysis",
+  "buttons": 20,
+  "height": 1042,
+  "text": "Contract Analysis Events, users and activity of Stellar contracts Search\u2026 Ctrl K Sign in Analyze a contract in seconds Pick one of the most active contracts below, or paste a Soroban contract id (it starts with C) and press Analyze. Add more contracts to compare them. Contract address Name (optional) Compare another contract Analyze CSV JSON Most active contracts this week Click one to analyz",
+  "shot": "dark-1440-contract-events-eda.jpg"
+ },
+ {
+  "route": "/settings",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/settings",
+  "secs": 7.2,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Settings",
+  "buttons": 10,
+  "height": 900,
+  "text": "Settings Your account and how BlocRA works for you Search\u2026 Ctrl K Sign in Account Security Wallet Appearance Data & display Network & RPC Help & feedback Account Sign in to manage your account Use an email and password, or the wallet button at the top to sign in with Freighter. Sign in or create an account",
+  "shot": "dark-1440-settings.jpg"
+ },
+ {
+  "route": "/verify-report",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/verify-report",
+  "secs": 7.3,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 4,
+  "h1": "Verify Report",
+  "buttons": 4,
+  "height": 900,
+  "text": "Verify Report Check that a BlocRA report is authentic and unchanged Search\u2026 Ctrl K Sign in Got a report from a project? Drop the .md or .json file below. If even one number was changed, the check fails. 1. Build Pick a project and a time frame 2. Download Signed .md or .json file 3. Publish Optional record on Stellar 4. Verify Anyone checks the file Drop a report file, or click to choose .md a",
+  "shot": "dark-1440-verify-report.jpg"
+ },
+ {
+  "route": "/reports",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/reports",
+  "secs": 7.6,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 1,
+  "h1": "Reports",
+  "buttons": 31,
+  "height": 1704,
+  "text": "Reports Verifiable Stellar traction reports Search\u2026 Ctrl K Sign in How to get a report Pick Contract or Asset and a time frame, then click a project in the leaderboard or paste its id. The downloaded .md and .json are signed, so anyone can check them on the Verify page. 1. Build Pick a project and a time frame 2. Download Signed .md or .json file 3. Publish Optional record on Stellar 4. Verify",
+  "shot": "dark-1440-reports.jpg"
+ },
+ {
+  "route": "/builder",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/builder",
+  "secs": 7.3,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Dashboard Builder",
+  "buttons": 11,
+  "height": 900,
+  "text": "Dashboard Builder Turn queries into charts, KPIs and tables Search\u2026 Ctrl K Sign in Add widget Export Preview Save Start your dashboard Each widget is a query shown as a chart, a number or a table. It refreshes with new ledgers. Stellar Network Pulse A ready 12-widget dashboard of live network activity. From a sample Ready-made Stellar queries, one click each. From your queries Save one in",
+  "shot": "dark-1440-builder.jpg"
+ },
+ {
+  "route": "/data-explorer",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/data-explorer",
+  "secs": 7.2,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Data Explorer",
+  "buttons": 9,
+  "height": 975,
+  "text": "Data Explorer The blocks, transactions and operations stored in BlocRA's analytics database, newest first. Refresh stellar: 11 ledgers, 07:52 PM\u201308:01 PM Blocks / ledgers Transactions Operations stellar Blocks / ledgers stellar: 11 ledgers, 07:52 PM\u201308:01 PM stored. block_number timestamp transaction_count successful_txs failed_txs unique_senders operation_count total_fees fee_unit 66,134,940 ",
+  "shot": "dark-1440-data-explorer.jpg"
+ },
+ {
+  "route": "/this-does-not-exist",
+  "width": 1440,
+  "theme": "dark",
+  "url_after": "/this-does-not-exist",
+  "secs": 7.1,
+  "errors": [
+   "Manifest: Line: 1, column: 1, Syntax error.",
+   "Manifest: Line: 1, column: 1, Syntax error."
+  ],
+  "failed_requests": 0,
+  "overflowX": 0,
+  "broken": [],
+  "smallTargets": 0,
+  "h1": "Page Not Found",
+  "buttons": 1,
+  "height": 900,
+  "text": "404 Page Not Found The page you're looking for doesn't exist or has been moved. Home Go Back",
+  "shot": "dark-1440-this-does-not-exist.jpg"
+ }
+]
