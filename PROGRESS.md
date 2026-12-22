@@ -12,7 +12,14 @@ Branches: `full-orbit` in every repo changed. `main` is not touched without the 
   - [x] Backend audit (`audit/detail-backend.md`)
   - [x] Wiring audit (`audit/detail-wiring.md`)
   - [x] `AUDIT.md` final
-- [ ] 2. Design direction and design system (`DESIGN.md`, shell, Dashboard, report page)
+- [x] **2. Design direction and design system** (22 Dec)
+  - [x] `DESIGN.md`: principles, tokens with measured contrast, type, motion, the 7 signature components, chart rules, navigation, landing page, banned list
+  - [x] Tokens and Tailwind mapping; ThemeController removed
+  - [x] `src/components/brand/*`: ProofChip, CoverageBar, StatTile, DataTable, EmptyState, LiveLedger, ReportCover
+  - [x] Landing page at `/`, Overview at `/app`, new sidebar, old routes redirect
+  - [x] Network dashboard on StatTiles and the chart rules
+  - [ ] Remaining pages move to tokens (336 hard-coded colours) as each is rebuilt in Steps 3–6
+  - Screenshots: `audit/step2/`
 - [ ] 3. Foundations and clean-up (Stellar-only config, Google and GitHub sign-in, cookies, headers, clean-up, OpenAPI)
 - [ ] 4. Projects, sources and developer tools (SDK, API keys)
 - [ ] 5. Proof Reports, Verified Reports, Agent Payments, demo projects
@@ -25,11 +32,16 @@ Each with a one-line reason.
 
 - **Local Playwright substitute.** Screens are captured with headless Chrome driven over CDP from Python. The Chrome extension opens pages but can't screenshot or click them here, and npm was too slow to fetch Playwright.
 - **Commit identity.** All repos commit as `Ndifreke000 <ndifrekemkpanam@gmail.com>` (repo-local config). The machine's global identity is a placeholder (`you@example.com`).
+- **Outfit kept** as the UI typeface: geometric with rounded ends like the logo blocks, already loaded. JetBrains Mono added for figures.
+- **Placeholders for unbuilt pages** (Projects, Agent Payments, Verified Reports) say plainly what is being built, rather than showing invented data.
+- **Freighter → Varial:** `freighter.app` now redirects to `varialwallet.com`, so links point there.
 - **Two security holes fixed during Step 1** instead of waiting for Step 3. Both would be exploitable the moment the backend is deployed:
   - the passwordless-login bypass;
   - the public JWT placeholder.
 
 ## Log
+
+- **22 Dec:** Step 2: DESIGN.md, tokens, brand components, landing page, `/app` routes. Frontend `full-orbit` pushed (6 commits). Report page design is applied in Step 5 with ReportCover.
 
 - **22 Dec:** Step 1 started. Local servers are running from `main`. The live frontend is at `blocrahq.vercel.app`; the backend is not deployed. The backend `full-orbit` branch has the two auth fixes (`8ed1456`, `e6e5458`).
 
