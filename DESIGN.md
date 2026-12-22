@@ -2,14 +2,14 @@
 
 **Positioning:** *Data you can verify.*
 
-BlocRA should feel like an Apple app: dark first, clean, vivid system colours, glass-like materials and quiet, springy motion. It is for anyone. **The interface never names a specific blockchain:** it says "network", "ledger", "on-chain" and "smart contract". Chain-specific names stay in code and in data fields only, never in UI text.
+BlocRA should feel like macOS and visionOS: dark first, **frosted glass panels over a soft ambient backdrop**, Apple's system colours used sparingly, and quiet, springy motion. It is for anyone. **The interface never names a specific blockchain:** it says "network", "ledger", "on-chain" and "smart contract". Chain-specific names stay in code and in data fields only, never in UI text.
 
 This file is the source of truth. The code follows it:
 - `src/index.css` holds the tokens;
 - `tailwind.config.ts` maps them;
 - `src/components/brand/*` holds the signature components.
 
-*Revised 22 December at the owner's request, replacing the first ink, indigo and teal direction: Apple colours and effects, no chain name in the UI, and separate Book and API pages.*
+*Revised twice on 22 December at the owner's request. The first ink, indigo and teal direction became Apple colours, no chain name in the UI and separate Book and API pages. Then glassmorphism replaced the coloured glows and gradient text, which read as AI-made.*
 
 ---
 
@@ -26,7 +26,7 @@ This file is the source of truth. The code follows it:
    The same colour is used for that figure's tile, chart and icon everywhere.
 2. **Blue means action.** Buttons and links are Apple blue. Green also means verified on-chain, and red means failed or a mismatch.
 3. **Every number carries its unit and its source.** Missing data is a dash (—), never `0`.
-4. **Materials, not boxes.** Use a true black background, `#1C1C1E` grouped cards with hairline borders, and frosted translucent bars and sidebar.
+4. **Glass, not boxes.** Every surface is frosted glass over the ambient backdrop (see §4). Colour lives in small icon squircles, charts and status, not in panel fills or text gradients.
 5. **Motion explains change.** Use spring-like 150–300 ms transitions on transform and opacity, with a gentle lift on hover and a squeeze on press. Everything respects reduced motion.
 6. **Dark mode first; light mode equal,** using Apple's light system colours (darker variants for text contrast).
 
@@ -101,16 +101,34 @@ Tailwind exposes these as `text-sys-blue`, `bg-sys-green/15` and so on.
 
 ---
 
-## 4. Space, shape and depth
+## 4. Space, shape, depth and glass
 
 - **Spacing:** a 4 px base. Gutters are 16, 24 and 32 px. Content is at most 1600 px wide.
 - **Radius:**
-  - 16 px for cards;
+  - 18 px for panels;
   - 12 px for inner panels;
   - full pill for buttons;
-  - 7 px for sidebar icon squircles.
-- **Depth:** hairline borders. Frosted materials for the header and sidebar (`backdrop-blur` with saturation). One shadow, `--shadow-pop`, for menus and dialogs.
-- **Focus:** a 2 px blue ring with an offset.
+  - 6–7 px for icon squircles.
+
+**Ambient backdrop** (`.ambient`, fixed behind every page):
+- **Colour fields:** three wide, heavily blurred fields of blue, violet and cyan (pastel in light mode).
+- **Grain:** 6% grain on top, so the glass has something to frost and never looks flat.
+
+**Glass** (`.glass`):
+- **Fill:** dark mode uses white at 4.5%; light mode uses white at 62%.
+- **Frosting:** a backdrop blur of 24 px with 170% saturation.
+- **Edges:** a 1 px hairline at white 9% and a 1 px inner highlight along the top edge.
+- **Shadow:** a soft drop shadow.
+
+**Strong glass** (`.glass-strong`):
+- **Where:** the header, sidebar, menus, dialogs and tooltips.
+- **How:** 72–80% fill with a 40 px blur, so text over it stays crisp.
+
+**Hover** (`.glass-hover`): the fill brightens slightly and the panel lifts 2 px.
+
+**Fallback:** browsers without `backdrop-filter` get solid cards.
+
+**Focus:** a 2 px blue ring with an offset.
 
 ---
 
@@ -119,7 +137,7 @@ Tailwind exposes these as `text-sys-blue`, `bg-sys-green/15` and so on.
 | Where | What | Duration |
 |---|---|---|
 | Page entry | fade and rise 8 px, staggered children | 250 ms |
-| Tiles and cards | lift 2–4 px on hover; the tile's glow brightens | 300 ms |
+| Glass panels | lift 2 px on hover; the fill brightens | 300 ms |
 | Buttons | press scale 0.97 | 150 ms |
 | Sidebar icons | scale 1.05 on hover, 0.95 on press | 200 ms |
 | Data | numbers count up; charts draw in once | 400–600 ms |
@@ -138,7 +156,7 @@ All live in `src/components/brand/`, are built once and are used everywhere.
 |---|---|---|
 | `ProofChip` | Where a figure comes from | `On-chain` (green, links to the explorer) · `Your backend` (grey) · `Computed` (grey). Inside tiles it is icon-only, with the label in its tooltip |
 | `CoverageBar` | How much of the period BlocRA holds | A thin bar showing the share held, with gaps marked, and a "62% of ledgers · 26 Nov–2 Dec" caption; amber below 90% |
-| `StatTile` | One figure, Apple Health style | Coloured icon and label · large figure with its unit · change vs the previous period (green if good, red if bad) · sparkline in the tile's colour · a soft glow of the colour in the corner · optional `ProofChip` |
+| `StatTile` | One figure on glass | Small coloured icon squircle and grey label · large figure with its unit · change vs the previous period (green if good, red if bad) · sparkline in the figure's colour · icon-only `ProofChip` |
 | `DataTable` | Lists | Sticky header, mono numbers aligned right, row hover; at 640 px or narrower it becomes stacked cards (label: value) |
 | `EmptyState` | Nothing here yet | Icon · what will appear here · the next action (one primary button) |
 | `LiveLedger` | In the header | `● 61,234,567`; the blue dot pulses on each new ledger; a tooltip gives the close time; it turns orange when the data is more than 30 s old |
@@ -189,14 +207,14 @@ The sidebar is Apple Settings style: each item has a white icon on its own colou
 
 ## 9. Landing page (`/`)
 
-A four-chapter scroll story. Each headline ends in a phrase set in a gradient of two system colours:
+A four-chapter scroll story over the ambient backdrop. Headlines are two-tone, Apple style: white, then a grey second phrase.
 
-1. **"Every ledger, *as it closes.*"** (blue to cyan). Live ledgers stream in as rows.
-2. **"Turned into *charts you can read.*"** (purple to pink). The rows become a chart.
-3. **"Laid beside *what your backend says.*"** (orange to red). A second series appears, and mismatches light up red.
-4. **"Sealed with an *on-chain fingerprint.*"** (green to mint). A green seal appears.
+1. **"Every ledger, *as it closes.*"**. Live ledgers stream in as rows.
+2. **"Turned into *charts you can read.*"**. The rows become a chart.
+3. **"Laid beside *what your backend says.*"**. A second series appears, and mismatches light up red.
+4. **"Sealed with an *on-chain fingerprint.*"**. A green seal appears.
 
-After the story come three "Who it's for" cards, each with a coloured title. "What's included" lists features with coloured squircle icons. The page ends with the call to action **"Sign in with Google or GitHub"**.
+After the story come three glass "Who it's for" cards. "What's included" lists features with coloured squircle icons. The page ends with the call to action **"Sign in with Google or GitHub"**.
 
 Chapters 1 and 2 use live data; chapters 3 and 4 are labelled "Illustration".
 
@@ -218,9 +236,10 @@ Chapters 1 and 2 use live data; chapters 3 and 4 are labelled "Illustration".
 - **Numbers without a unit or source.**
 
 Gradients are allowed only:
-- on a landing page headline phrase;
-- in chart area fades;
-- in the soft glow of stat tiles.
+- in the ambient backdrop;
+- in chart area fades.
+
+Never use gradient text or coloured glows on cards.
 
 ---
 
