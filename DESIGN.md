@@ -180,24 +180,24 @@ All live in `src/components/brand/`, are built once and are used everywhere.
 
 ## 8. Navigation
 
-The sidebar is Apple Settings style: each item has a white icon on its own coloured squircle. The active item gets a soft grey pill.
+The sidebar uses **system emoji** as its icons (owner's choice), each on a small glass tile. These are Apple Color Emoji on Apple devices and Segoe or Noto elsewhere, so nothing is downloaded. The active item gets a soft tinted pill. Emoji appear only in the sidebar; everywhere else uses line icons.
 
-| Section | Item | Route | Colour |
+| Section | Item | Route | Emoji |
 |---|---|---|---|
-| Overview | Overview | `/app` | blue |
-| Projects | Projects | `/app/projects` | orange |
-| Projects | Reports | `/app/reports` | indigo |
-| Network | Dashboard | `/app/network` | green |
-| Network | Agent Payments | `/app/agent-payments` | purple |
-| Contracts | Contract Analysis | `/app/contracts` | teal |
-| Verify | Verified Reports | `/verified` (public) | mint |
-| Verify | Verify a file | `/verify` (public) | cyan |
-| Build | Query Editor | `/app/query` | pink |
-| Build | Dashboard Builder | `/app/builder` | yellow |
-| Build | Library | `/app/library` | red |
-| Learn | The Book | `/book` | orange |
-| Learn | API | `/book/api` | indigo |
-| Settings | Settings | `/app/settings` | grey |
+| Overview | Overview | `/app` | 🏠 |
+| Projects | Projects | `/app/projects` | 📁 |
+| Projects | Reports | `/app/reports` | 📊 |
+| Network | Dashboard | `/app/network` | 🌐 |
+| Network | Agent Payments | `/app/agent-payments` | 🤖 |
+| Contracts | Contract Analysis | `/app/contracts` | 🔍 |
+| Verify | Verified Reports | `/verified` (public) | ✅ |
+| Verify | Verify a file | `/verify` (public) | 🛡️ |
+| Build | Query Editor | `/app/query` | 🗄️ |
+| Build | Dashboard Builder | `/app/builder` | 🧩 |
+| Build | Library | `/app/library` | 📚 |
+| Learn | The Book | `/book` | 📖 |
+| Learn | API | `/book/api` | 🔌 |
+| Settings | Settings | `/app/settings` | ⚙️ |
 
 **The Book and the API are separate pages.** The Book holds guides and chapters. The API page is a reference: endpoints by group, with method pills, parameters, a copyable `curl` command and a live "Try it" button.
 
@@ -228,7 +228,7 @@ Chapters 1 and 2 use live data; chapters 3 and 4 are labelled "Illustration".
   - gradient backgrounds behind content;
   - a random colour on each card (a colour must match its figure).
 - **Clutter and noise:**
-  - emoji used as icons;
+  - emoji used as icons outside the sidebar;
   - stacked heavy shadows;
   - dots on every chart point;
   - legends on single-series charts;
