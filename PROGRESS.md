@@ -87,14 +87,14 @@ Each with a one-line reason.
 
 ## Needs the owner
 
-- **Sign-in on the live site does not work yet:**
-  - The Render service `blocra-api` no longer exists (`x-render-routing: no-server`).
-  - The live build points at `localhost:5000`.
-  - Needed: a backend host (approval required), Google and GitHub OAuth apps with callback `https://<site>/api/auth/{google,github}/callback`, `ADMIN_EMAILS`, and a merge of `full-orbit` to `main` (approval required).
-- **Rotate the old admin password** if it is reused anywhere. It is in the frontend's git history (deleted `AdminRoute.tsx`).
+Done on 23 Dec: backend live on Render free (`https://blocra-backend.onrender.com`), frontend live on Vercel (`https://blocra-app.vercel.app`, `/api` rewritten to Render), GitHub sign-in on (client `Ov23livLyIRr7Gwq9gkT`), `full-orbit` merged into `main`.
 
-- **Revoke the Alchemy API key** hard-coded in the frontend (it is in git history and the live bundle).
+Still open:
+- **Render branch:** the service still builds `full-orbit`; switch it to `main` (Settings → Build & Deploy).
+- **Google sign-in:** OAuth client in Google Cloud with redirect `https://blocra-app.vercel.app/api/auth/google/callback`, then `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` on Render.
+- **Secrets shown in chat on 23 Dec:** the report signing secret and the GitHub client secret. Rotate both before submission if they must stay private (a new signing key stops older reports from verifying, so rotate before any report is shared). The CLI's `official_keys` stays empty until the key is final.
+- **Rotate the old admin password** if it is reused anywhere. It is in the frontend's git history (deleted `AdminRoute.tsx`).
+- **Revoke the Alchemy API key** hard-coded in the frontend (owner chose to keep it in code; it is in git history and the bundle).
 - **Global git email** on this machine is `you@example.com`. Two earlier commits (backend `870d854`, frontend `22d573e`) used it.
-- **Hosting:** Render free (data wiped on restart) or Starter (paid). Undecided. Also, `blocrahq.vercel.app` serves the old Starklytics build from `Ndifreke000/BlocRA-HQ`; it needs pointing at `Blocra-HQ/blocra-frontend`, or a new Vercel project.
-- **Old repo** `Ndifreke000/BlocRA-HQ`: archive it and remove its 3 Vercel projects.
-- **Ask in the hackathon Telegram** whether an existing project is allowed with disclosure. No repo has commits after 14 December yet.
+- **Old repo and site:** `blocrahq.vercel.app` still serves the old Starklytics build from `Ndifreke000/BlocRA-HQ`. Archive that repo and remove its Vercel projects.
+- **Ask in the hackathon Telegram** whether an existing project is allowed with disclosure.
