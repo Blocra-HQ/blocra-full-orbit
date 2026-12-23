@@ -111,7 +111,7 @@ Tailwind exposes these as `text-sys-blue`, `bg-sys-green/15` and so on.
   - 6–7 px for icon squircles.
 
 **Ambient backdrop** (`.ambient`, fixed behind every page):
-- **Colour fields:** three wide, heavily blurred fields of blue, violet and cyan (pastel in light mode).
+- **Colour fields:** three wide, soft fields that drift in slow motion (64 s and 90 s cycles; transform only; still for reduced motion). In dark mode they are muted steel blue, warm sand and sage over graphite; in light mode they are pastel. There is no neon blue-and-purple glow, which read as "AI-made" (owner feedback, 23 Dec). There is no CSS blur either: long gradient fades look the same and cost far less.
 - **Grain:** 6% grain on top, so the glass has something to frost and never looks flat.
 
 **Glass** (`.glass`):
@@ -207,18 +207,12 @@ The sidebar uses **single-colour line icons** (lucide, 1.75 stroke, 17 px), mute
 
 ## 9. Landing page (`/`)
 
-A four-chapter scroll story over the ambient backdrop. Headlines are two-tone, Apple style: white, then a grey second phrase.
+Redone on 23 Dec after owner feedback: the scroll story's drawn charts looked AI-made, and its heading sat below a large gap.
 
-1. **"Every ledger, *as it closes.*"**. Live ledgers stream in as rows.
-2. **"Turned into *charts you can read.*"**. The rows become a chart.
-3. **"Laid beside *what your backend says.*"**. A second series appears, and mismatches light up red.
-4. **"Sealed with an *on-chain fingerprint.*"**. A green seal appears.
-
-After the story come three glass "Who it's for" cards. "What's included" lists features with coloured squircle icons. The page ends with the call to action **"Sign in with Google or GitHub"**.
-
-Chapters 1 and 2 use live data; chapters 3 and 4 are labelled "Illustration".
-
----
+- **Hero:** centred. "Blockchain analytics **you can prove.**", with the second phrase in solid system blue (no gradient text). One line of explanation, then "Get started free" and "Explore without an account".
+- **Live ledgers:** a small glass table of the latest real ledgers, marked Live. It is hidden when there are none.
+- **How it works:** four cards with icon squircles: Read every ledger, Turn it into charts, Match your own data, Publish proof.
+- **Then:** Who it's for (icon cards), What's included, one call to action, and the footer.
 
 ## 10. Banned
 
