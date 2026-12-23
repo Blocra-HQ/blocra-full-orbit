@@ -74,16 +74,17 @@ Tailwind exposes these as `text-sys-blue`, `bg-sys-green/15` and so on.
 
 ### Charts
 
-- **Each chart takes the colour of its figure** (see Principles).
-- **Category slices:** blue, purple, orange, pink, then "Other" in grey.
-- **Status charts:** succeeded is green; failed is red.
+- **One accent:** every single-series chart is blue. Colour is not decoration.
+- **Comparisons:** the second series is orange (for example failed next to succeeded).
+- **Categories:** a fixed order, blue, orange, indigo, teal, pink (then yellow, cyan, purple, green, red for up to ten), and "Other" in grey.
+- **Red** is kept for errors and failure counts in tables, never for a whole chart.
 
 ---
 
 ## 3. Typography
 
 **Families:**
-- **The system font:** SF Pro on Apple devices (`-apple-system`), with Inter loaded as the fallback elsewhere.
+- **The system font:** SF Pro on Apple devices (`-apple-system`), with Inter bundled as the fallback elsewhere (`@fontsource-variable/inter`, no font requests to other hosts).
 - **Codes and identifiers:** SF Mono (JetBrains Mono as the fallback) for hashes, addresses, ledgers, IDs and code.
 - **Figures:** shown in the system font with tabular digits, as Apple does.
 
@@ -166,16 +167,21 @@ All live in `src/components/brand/`, are built once and are used everywhere.
 
 ## 7. Charts
 
-- **Colour:** each chart uses its figure's system colour.
-- **Areas:** fill with a vertical fade from 45% to 0% of that colour, as in Apple Stocks.
-- **Lines:** no dots; a dot appears on hover. Monotone curve, 2 px stroke.
-- **Bars:** 4 px top radius, at most 48 px wide.
-- **Grid and axes:** horizontal gridlines only, faint. No axis lines. Ticks in mono grey.
-- **Time axis:** short labels (`14:05`) spaced at least 32 px apart. The tooltip gives the full time and the ledger.
-- **Legends:** none on single series. Multi-series legends sit above the plot.
-- **Missing data:** a gap in the line and a dash in tooltips.
-- **Banned:** more than 5 pie slices, dual axes and 3D.
+The reference is a Power BI report: plain panels, one accent, thin marks, numbers you can read.
 
+- **Code:** `src/lib/chartTheme.ts` holds the axis, grid, line, area, bar and colour presets; `src/components/charts/Visual.tsx` holds the `Visual` panel, `Plot` (fixed height, quiet empty state) and `Donut`. New charts use these, nothing local.
+- **Panel:** 13 px semibold title, one 12 px grey description line, no icon, compact padding. A legend for two series sits at the top right as short line keys.
+- **Lines:** straight segments (`linear`), 1.75 px, no dots; a small dot on hover.
+- **Areas:** the same line over a flat 10% fill. No gradients.
+- **Columns:** 2 px top radius, at most 28 px wide, with gaps.
+- **Grid and axes:** one faint horizontal grid; a hairline baseline on the x-axis; no y-axis line. 11 px grey sans-serif ticks with tabular digits, about four value ticks, compact numbers (1.2K, 3.4M).
+- **Donuts:** a thin ring (inner radius 70%), the total in the middle, and a legend table beside or under it with name, value and percent. At most five slices; the rest is "Other".
+- **Rankings:** a table with hairline rows and a thin blue data bar, not a bar chart and not a stack of cards.
+- **KPI tiles:** a grey label above a large tabular figure; no coloured icon squares.
+- **Time axis:** short labels spaced at least 40 px apart; buckets (10 s, minute, hour, day) chosen from the data's span. The tooltip gives the full time and the ledger.
+- **Empty and missing data:** one grey line in the plot area ("Collecting data…"); a gap in the line and a dash in tooltips. A panel with nothing to show is removed, not left empty.
+- **Duplicates:** one chart per measure on a page.
+- **Banned:** gradients, smoothed curves, rainbow series, pies with outside labels, dual axes and 3D.
 ---
 
 ## 8. Navigation
