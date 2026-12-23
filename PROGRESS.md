@@ -20,7 +20,7 @@ Branches: `full-orbit` in every repo changed. `main` is not touched without the 
   - [x] Network dashboard on StatTiles and the chart rules
   - [ ] Remaining pages move to tokens (336 hard-coded colours) as each is rebuilt in Steps 3–6
   - Screenshots: `audit/step2/`
-- [ ] **3. Foundations and clean-up** (22–23 Dec)
+- [x] **3. Foundations and clean-up** (22–23 Dec)
   - [x] Stellar only by config: backend `ENABLED_CHAINS` + cargo feature `multichain`; frontend `VITE_ENABLED_CHAINS`, other chains lazily loaded
   - [x] Sign-in with Google and GitHub only (PKCE, one-time state); Varial becomes "connect a wallet"
   - [x] Cookie sessions (HttpOnly, hashed, revocable), CSRF tokens, Origin check, CORS limited to own origins
@@ -33,9 +33,9 @@ Branches: `full-orbit` in every repo changed. `main` is not touched without the 
   - [x] Backend CI: clippy and tests in both feature sets, sign-in E2E against a mock OAuth server, cargo audit, gitleaks, Docker
   - [x] SECURITY.md and THREAT_MODEL.md
   - [x] Sign-in page backdrop animation; landing page hero and icon cards; all screens scanned (3 widths × 2 themes, signed out and in)
-  - [ ] OpenAPI at `/api/openapi.json` and generated frontend types (in progress)
-  - [ ] Frontend CI on `full-orbit` with npm audit and gitleaks; API page examples; theme check (in progress)
-  - [ ] Health uptime fix; backend CI green (in progress)
+  - [x] OpenAPI 3.1 at `/api/openapi.json` (utoipa, 14 paths, committed copy checked by a test); frontend types generated with openapi-typescript (`npm run gen:api`)
+  - [x] Frontend CI on `full-orbit`: eslint, tsc, build, npm audit (0 high/critical, from 2 critical + 14 high), gitleaks; API page without Bearer tokens; ~120 off-system colours moved to tokens; no chain name in the UI with one chain
+  - [x] Health uptime counts from start; backend CI green; raw database/provider error text no longer sent to clients (16 handlers)
   - Screenshots: `audit/step3/`
 - [ ] 4. Projects, sources and developer tools (SDK, API keys)
 - [ ] 5. Proof Reports, Verified Reports, Agent Payments, demo projects
@@ -67,7 +67,10 @@ Each with a one-line reason.
 
 ## Log
 
-- **23 Dec:** Step 3 finishing in parallel: backend (OpenAPI, uptime, CI) and frontend (CI, API page, theme) work runs side by side, plus SECURITY.md and THREAT_MODEL.md here.
+- **23 Dec:** Step 3 done. Backend and frontend finished in parallel:
+  - Backend: `e9df82a` uptime, `5aea480` OpenAPI, `44f3ffd` errors, `f22ee83`/`85cd105` security docs. CI run 51276204167 green.
+  - Frontend: `d85d7bf`, `c95fb33` API page; `25c3893` theme; `10985bb` eslint; `e7ad2a8` dependency upgrades (jspdf 4, react-router 7, axios override); `9e08135` CI; `4f0f290` generated types; `9fe65be` security docs. CI run 51282225498 green.
+  - Left as warnings: 115 old `any` types (eslint `no-explicit-any` is a warning).
 - **22 Dec:** Step 3:
   - Backend `full-orbit`: `c8f148a` through `a90aa4e` (sign-in, sessions, headers, rate limits, SQL interrupt, multichain feature, dependencies, CI, admin sign-ups, `/auth/me` null when signed out).
   - Frontend `full-orbit`: `f659b93` through `3a65013`.
