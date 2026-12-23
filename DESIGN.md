@@ -180,24 +180,24 @@ All live in `src/components/brand/`, are built once and are used everywhere.
 
 ## 8. Navigation
 
-The sidebar uses **system emoji** as its icons (owner's choice), each on a small glass tile. These are Apple Color Emoji on Apple devices and Segoe or Noto elsewhere, so nothing is downloaded. The active item gets a soft tinted pill. Emoji appear only in the sidebar; everywhere else uses line icons.
+The sidebar uses **single-colour line icons** (lucide, 1.75 stroke, 17 px), muted grey, turning to the accent colour on the active page. This replaced the emoji tiles on 23 Dec at the owner's request, because they looked childish. The active item gets a soft tinted pill. There are four groups with 32 px rows, so the whole list fits a 768 px-tall window without scrolling. Settings is a gear beside the account at the bottom.
 
-| Section | Item | Route | Emoji |
+| Group | Item | Route | Icon |
 |---|---|---|---|
-| Overview | Overview | `/app` | 🏠 |
-| Projects | Projects | `/app/projects` | 📁 |
-| Projects | Reports | `/app/reports` | 📊 |
-| Network | Dashboard | `/app/network` | 🌐 |
-| Network | Agent Payments | `/app/agent-payments` | 🤖 |
-| Contracts | Contract Analysis | `/app/contracts` | 🔍 |
-| Verify | Verified Reports | `/verified` (public) | ✅ |
-| Verify | Verify a file | `/verify` (public) | 🛡️ |
-| Build | Query Editor | `/app/query` | 🗄️ |
-| Build | Dashboard Builder | `/app/builder` | 🧩 |
-| Build | Library | `/app/library` | 📚 |
-| Learn | The Book | `/book` | 📖 |
-| Learn | API | `/book/api` | 🔌 |
-| Settings | Settings | `/app/settings` | ⚙️ |
+| Workspace | Overview | `/app` | Home |
+| Workspace | Projects | `/app/projects` | FolderKanban |
+| Workspace | Reports | `/app/reports` | FileBarChart |
+| Explore | Network | `/app/network` (public) | Gauge |
+| Explore | Contracts | `/app/contracts` (public) | Activity |
+| Explore | Agent Payments | `/app/agent-payments` (public) | Bot |
+| Build | Query Editor | `/app/query` (public) | Database |
+| Build | Dashboard Builder | `/app/builder` | Layout |
+| Build | Library | `/app/library` | Book |
+| Verify and learn | Verified Reports | `/verified` (public) | BadgeCheck |
+| Verify and learn | Verify a file | `/verify` (public) | ShieldCheck |
+| Verify and learn | The Book | `/book` (public) | BookOpen |
+| Verify and learn | API | `/book/api` (public) | Code2 |
+| Footer | Settings | `/app/settings` | Settings (gear) |
 
 **The Book and the API are separate pages.** The Book holds guides and chapters. The API page is a reference: endpoints by group, with method pills, parameters, a copyable `curl` command and a live "Try it" button.
 
@@ -228,7 +228,7 @@ Chapters 1 and 2 use live data; chapters 3 and 4 are labelled "Illustration".
   - gradient backgrounds behind content;
   - a random colour on each card (a colour must match its figure).
 - **Clutter and noise:**
-  - emoji used as icons outside the sidebar;
+  - emoji used as icons;
   - stacked heavy shadows;
   - dots on every chart point;
   - legends on single-series charts;
