@@ -67,6 +67,7 @@ Each with a one-line reason.
 
 ## Log
 
+- **23 Dec, owner decision:** `full-orbit` merged into `main` in blocra-frontend (`22d573e..0b45d07`) and blocra-backend (`870d854..28056b2`) as fast-forwards; no merge commits, nothing rewritten. From now on both repos push to `main` only; the `full-orbit` branches stay as they are. The Render service was created on `full-orbit` and needs its branch switched to `main`.
 - **23 Dec, design pass (owner feedback):** Power BI-style charts across the app, quieter panels and controls, bundled fonts.
   - Frontend: `4f55fe4` charts and panels, `1a8cf1d` Reports/Contracts/builders, `0b45d07` Contracts analysis as a report and fonts. Full scan: 52 pages (13 routes, 1440 and 390, dark and light) with 0 console errors and 0 overflow.
   - Backend `28056b2`: the stats route served live Horizon reads (60 s+) whenever the collector fell over 60 s behind; it now serves the newest stored ledger while the collector is storing, and caps live reads at 12 s. Stats went from 64 s (or a timeout) to a few ms.
