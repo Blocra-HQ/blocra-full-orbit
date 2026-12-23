@@ -20,7 +20,23 @@ Branches: `full-orbit` in every repo changed. `main` is not touched without the 
   - [x] Network dashboard on StatTiles and the chart rules
   - [ ] Remaining pages move to tokens (336 hard-coded colours) as each is rebuilt in Steps 3–6
   - Screenshots: `audit/step2/`
-- [ ] 3. Foundations and clean-up (Stellar-only config, Google and GitHub sign-in, cookies, headers, clean-up, OpenAPI)
+- [ ] **3. Foundations and clean-up** (22–23 Dec)
+  - [x] Stellar only by config: backend `ENABLED_CHAINS` + cargo feature `multichain`; frontend `VITE_ENABLED_CHAINS`, other chains lazily loaded
+  - [x] Sign-in with Google and GitHub only (PKCE, one-time state); Varial becomes "connect a wallet"
+  - [x] Cookie sessions (HttpOnly, hashed, revocable), CSRF tokens, Origin check, CORS limited to own origins
+  - [x] Connected accounts panel; protected routes return to the exact page
+  - [x] "How did you hear about BlocRA?" plus first-touch referrer/utm, shown on the admin page
+  - [x] Admin from `ADMIN_EMAILS` only; admin item removed from the sidebar (reached at `/app/admin`)
+  - [x] Read-only SQL enforced by the database, plus interrupt on timeout
+  - [x] Security headers (API and site CSP, HSTS), rate limits, generic errors
+  - [x] Clean-up: CNAME removed, logo in git, ~50 orphan files and 33 npm packages removed, 7 crates removed, sqlx 0.9, 0 cargo advisories
+  - [x] Backend CI: clippy and tests in both feature sets, sign-in E2E against a mock OAuth server, cargo audit, gitleaks, Docker
+  - [x] SECURITY.md and THREAT_MODEL.md
+  - [x] Sign-in page backdrop animation; landing page hero and icon cards; all screens scanned (3 widths × 2 themes, signed out and in)
+  - [ ] OpenAPI at `/api/openapi.json` and generated frontend types (in progress)
+  - [ ] Frontend CI on `full-orbit` with npm audit and gitleaks; API page examples; theme check (in progress)
+  - [ ] Health uptime fix; backend CI green (in progress)
+  - Screenshots: `audit/step3/`
 - [ ] 4. Projects, sources and developer tools (SDK, API keys)
 - [ ] 5. Proof Reports, Verified Reports, Agent Payments, demo projects
 - [ ] 6. The Book
@@ -29,6 +45,16 @@ Branches: `full-orbit` in every repo changed. `main` is not touched without the 
 ## Decisions
 
 Each with a one-line reason.
+
+- **Public vs signed-in pages.** Network, Contracts, Query, Explorer, Agent Payments, the Book and Verify stay public, because browsing must never need an account. Overview, Projects, Reports, Builder, Library, Settings, Profile and Admin need sign-in, because they hold the user's own work.
+- **Varial is link-only.** A wallet proves ownership of an address, not who a person is. Sign-in stays with Google and GitHub, and the wallet is connected afterwards.
+- **Same-origin API** (Vite proxy locally, Vercel rewrite in production). It makes the session cookie first-party, so `SameSite` and `__Host-` cookies work without third-party cookie problems.
+- **Attribution stores the referrer origin only**, not the full URL, so no paths or query strings from other sites are kept.
+- **`connect-src https:` in the site CSP.** The browser reads public and user-chosen RPC endpoints directly. Scripts stay `'self'`.
+- **sqlx 0.9 and Actix with default features off.** This cleared all 29 cargo advisories. Every dynamic SQL string is wrapped in `AssertSqlSafe` and was reviewed by hand.
+- **`/api/auth/me` answers `data: null` when signed out**, not 401. Being signed out is a normal state, and the 401 logged a console error on every visit.
+- **The Alchemy key is kept unchanged** (owner's instruction). It is loaded only when other chains are switched on, and recorded in SECURITY.md.
+- **Signing key for local tests** is generated with the repo's own script into the scratch env file and never printed.
 
 - **Local Playwright substitute.** Screens are captured with headless Chrome driven over CDP from Python. The Chrome extension opens pages but can't screenshot or click them here, and npm was too slow to fetch Playwright.
 - **Commit identity.** All repos commit as `Ndifreke000 <ndifrekemkpanam@gmail.com>` (repo-local config). The machine's global identity is a placeholder (`you@example.com`).
@@ -41,11 +67,23 @@ Each with a one-line reason.
 
 ## Log
 
+- **23 Dec:** Step 3 finishing in parallel: backend (OpenAPI, uptime, CI) and frontend (CI, API page, theme) work runs side by side, plus SECURITY.md and THREAT_MODEL.md here.
+- **22 Dec:** Step 3:
+  - Backend `full-orbit`: `c8f148a` through `a90aa4e` (sign-in, sessions, headers, rate limits, SQL interrupt, multichain feature, dependencies, CI, admin sign-ups, `/auth/me` null when signed out).
+  - Frontend `full-orbit`: `f659b93` through `3a65013`.
+  - **Note on `f659b93`:** that commit ("Same-site API…") also contains the deletion of ~46 orphan source files and CNAME that had been staged separately. The commit after it (`8d1af0d`) refers to it as "0f…" by mistake; the correct hash is `f659b93`. Both were left as they are, because history is never rewritten.
+
 - **22 Dec:** Step 2: DESIGN.md, tokens, brand components, landing page, `/app` routes. Frontend `full-orbit` pushed (6 commits). Report page design is applied in Step 5 with ReportCover.
 
 - **22 Dec:** Step 1 started. Local servers are running from `main`. The live frontend is at `blocrahq.vercel.app`; the backend is not deployed. The backend `full-orbit` branch has the two auth fixes (`8ed1456`, `e6e5458`).
 
 ## Needs the owner
+
+- **Sign-in on the live site does not work yet:**
+  - The Render service `blocra-api` no longer exists (`x-render-routing: no-server`).
+  - The live build points at `localhost:5000`.
+  - Needed: a backend host (approval required), Google and GitHub OAuth apps with callback `https://<site>/api/auth/{google,github}/callback`, `ADMIN_EMAILS`, and a merge of `full-orbit` to `main` (approval required).
+- **Rotate the old admin password** if it is reused anywhere. It is in the frontend's git history (deleted `AdminRoute.tsx`).
 
 - **Revoke the Alchemy API key** hard-coded in the frontend (it is in git history and the live bundle).
 - **Global git email** on this machine is `you@example.com`. Two earlier commits (backend `870d854`, frontend `22d573e`) used it.
