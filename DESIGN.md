@@ -36,6 +36,8 @@ This file is the source of truth. The code follows it:
 
 These are Apple's system colours, defined as HSL variables in `src/index.css`. Contrast ratios below were measured with the WCAG 2.x formula.
 
+**Appearance follows the device** (owner, 24 Dec). The default is *System*: light or dark comes from the device's `prefers-color-scheme`, is applied before the app loads (`public/theme-init.js`, so there is no flash), and changes live when the device switches. Choosing Light or Dark in Settings pins it; the quick toggles (Book, command palette) go back to *System* when they land on the device's own appearance. Never default the app to one theme.
+
 ### System colours
 
 | Token | Dark | Light (text-safe) | Contrast, dark, on card |
