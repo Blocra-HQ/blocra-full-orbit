@@ -1,0 +1,135 @@
+# BlocRA: Stellar Hacks Full Orbit submission
+
+BlocRA is an analytics product for Stellar. It reads every mainnet ledger, lets anyone explore network activity, contracts and token flows without an account, and lets teams connect their own project (contracts, assets, APIs, databases and app events) to get a **Proof Report**: numbers anyone can re-check against the ledger, signed by BlocRA and anchored on Stellar.
+
+**Who it is for:** Stellar builders who need to show real usage (to users, grant reviewers or investors), and analysts who want to query the network in SQL without running infrastructure.
+
+## Live
+
+| | |
+|---|---|
+| App | https://blocra-app.vercel.app |
+| API | https://blocra-backend.onrender.com (health: `/api/health`, OpenAPI: `/api/openapi.json`) |
+| Book (docs) | https://blocra-app.vercel.app/book |
+
+The API runs on Render's free plan. The first request after a quiet spell can take about a minute while it wakes up, and its stored data starts again after each restart (no paid disk).
+
+## Run it yourself (one command)
+
+Needs Docker with Compose v2.
+
+```sh
+./run.sh
+```
+
+The first run writes `.env` with fresh random secrets, then builds the backend and frontend from the public repositories and starts them. Open http://localhost:8080 when it prints `ready` (the first build compiles Rust and takes several minutes). The analytics store starts from **real mainnet data** in `seed/` (100 ledgers, see [seed/README.md](seed/README.md)).
+
+Stop it with `docker compose down`. Add `-v` to delete the data volume as well.
+
+### Without Docker
+
+Each repository runs on its own:
+
+```sh
+# backend (Rust 1.96+)
+git clone https://github.com/Blocra-HQ/blocra-backend && cd blocra-backend
+cp .env.example .env    # set JWT_SECRET and BLOCRA_CREDENTIALS_KEY to long random values
+cargo run               # http://127.0.0.1:5000, starts collecting mainnet ledgers
+
+# frontend (Node 22)
+git clone https://github.com/Blocra-HQ/blocra-frontend && cd blocra-frontend
+npm ci && BACKEND_PROXY_TARGET=http://127.0.0.1:5000 npm run dev   # http://localhost:8080
+```
+
+## Environment
+
+Set in `.env` (see `.env.example`). Only the first two are required.
+
+| Variable | What it does |
+|---|---|
+| `JWT_SECRET` | Pepper for session and API-key hashes. Required. |
+| `BLOCRA_CREDENTIALS_KEY` | Key that encrypts data-source credentials (AES-256-GCM). Required. |
+| `ANALYTICS_COLLECT` | `true` keeps collecting mainnet ledgers on top of the seed. Default `false` in compose. |
+| `GOOGLE_CLIENT_ID` / `_SECRET`, `GITHUB_CLIENT_ID` / `_SECRET` | Sign-in. Without them, public pages still work and sign-in shows "not set up". |
+| `ADMIN_EMAILS` | Comma-separated verified emails that may open `/app/admin`. |
+| `AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY` | Any OpenAI-compatible endpoint for the AI analyst. Empty means the AI routes answer 503. |
+| `BLOCRA_SIGNING_SECRET` | Stellar secret seed used to sign reports. Empty means signed reports answer 503. **Testnet identity only.** |
+| `BLOCRA_REF` | Branch or tag of the repositories to build (default `main`). |
+| `BLOCRA_WEB_PORT`, `BLOCRA_API_PORT` | Host ports (default 8080 and 5000). |
+
+## Repositories
+
+| Repository | What it holds |
+|---|---|
+| [blocra-frontend](https://github.com/Blocra-HQ/blocra-frontend) | React + Vite app, the Book |
+| [blocra-backend](https://github.com/Blocra-HQ/blocra-backend) | Rust (Actix, sqlx) API, ledger collector, analytics store |
+| [blocra-contracts](https://github.com/Blocra-HQ/blocra-contracts) | Soroban report registry |
+| [blocra-cli](https://github.com/Blocra-HQ/blocra-cli) | `blocra` CLI and GitHub Action to verify reports |
+| [blocra-research](https://github.com/Blocra-HQ/blocra-research) | Methodology notes |
+
+## Contracts and transactions (Stellar testnet)
+
+| What | Id / hash | Status |
+|---|---|---|
+| Report registry | [`CD7UABTKAOO2EZ2A543GIIHQED6PPMIPK2NU47W5GKCRDJ26UPZ45CPW`](https://stellar.expert/explorer/testnet/contract/CD7UABTKAOO2EZ2A543GIIHQED6PPMIPK2NU47W5GKCRDJ26UPZ45CPW) | Deployed before Full Orbit |
+| Report signing key | `GB5HEBP2MFNHUPV6RM3GZRLWMUAPMAJ7CL63WHFW65RKYKZMYKTZMCKT` (also served at `/api/attestation/key`) | Live |
+| Proof Report anchor transactions | _to fill when Proof Reports are published (Step 5)_ | Pending |
+| Agent Payments snapshot transactions | _to fill (Step 5, Agent Payments)_ | Pending |
+| Demo merchant payments | _to fill (Step 5, demo merchant)_ | Pending |
+
+## Methodology
+
+- **Collection.** The backend reads every closed mainnet ledger from Horizon and Stellar RPC and stores ledgers, transactions, operations, contract events and token transfers in an SQLite analytics store. It records which ledgers it holds, so every page can say exactly what it covers.
+- **Coverage first.** A number is shown with the ledger range it was computed from. Gaps are shown as gaps and are never filled by estimation.
+- **Querying.** User and AI SQL runs on a read-only connection with a time limit and a row cap.
+- **Proof Reports.** A report lists its inputs (ledger range, sources, queries). BlocRA signs it with its published key and anchors its hash in the testnet registry, so anyone can re-run the numbers and check the signature with the CLI.
+- **Ownership.** Contracts are verified by a signature from the admin stored in the contract itself, assets by their issuer, and GitHub repositories by the owner or a public organisation member.
+
+## What is real, mocked or unfinished
+
+| | |
+|---|---|
+| **Real** | Mainnet ledgers and every chart built from them; sign-in with GitHub (live) and Google (code done, client not configured on the live site yet); projects, sources, API keys and owner verification; the SQL editor; the testnet registry contract. |
+| **Testnet / demo** | Report signing and anchoring, the demo merchant and its payments. These are labelled as testnet in the app. |
+| **Mocked in tests only** | OAuth providers (`scripts/mock_oauth.py`) and the AI model (prompt-injection test). Nothing mocked is shipped. |
+| **Unfinished** | _Filled in at submission from PROGRESS.md._ |
+
+## Built before Full Orbit
+
+From git history (author dates, up to 21 Dec 2026):
+
+| Repository | Commits | Dates |
+|---|---|---|
+| blocra-frontend | 153 | 30 Oct 2025 to 6 Dec 2026 |
+| blocra-backend | 207 | 25 Dec 2025 to 3 Dec 2026 |
+| blocra-contracts | 28 | 30 Oct 2025 to 6 Nov 2026 |
+| blocra-cli | 8 | 6 to 18 Nov 2026 |
+| blocra-research | 10 | 30 Oct 2025 to 25 Nov 2026 |
+
+This includes the ledger collector and analytics store, the network, contract and explorer pages, the SQL editor, dashboards, the report registry contract and the CLI.
+
+## Built during Full Orbit
+
+From 22 Dec 2026 (commit counts as of 24 Dec 2026; final numbers at submission):
+
+| Repository | Commits |
+|---|---|
+| blocra-frontend | 35 |
+| blocra-backend | 27 |
+| blocra-cli | 2 |
+
+- Stellar-only build; sign-in with Google and GitHub (PKCE), cookie sessions, CSRF protection and security headers
+- A new design system and Power BI-style charts across the app
+- Projects, data sources, API keys, owner verification and the public `/api/v1` API
+- Proof Reports, Verified Reports, Agent Payments, the demo merchant, the SDK and the Book
+- The quality gate: security end-to-end tests, browser crawler, UI audit at seven widths in both themes, accessibility and sign-in tests
+
+## Quality gate
+
+- Backend: `cargo test`, `cargo clippy`, `scripts/e2e_auth.py` and `scripts/e2e_security.py` (cross-user isolation, CSRF, SQL writes, SSRF, API keys, AI prompt injection), `cargo audit` and gitleaks, all in CI.
+- Frontend: eslint, tsc, build, `npm audit` and gitleaks in CI. Browser checks are in `e2e/` (Playwright): sign-in flows, link and button crawler, UI audit and accessibility.
+- Results and dates are in each repository's `SECURITY.md`. The audit screenshots are in `audit/`.
+
+## Licence
+
+MIT for the frontend, backend, contracts and CLI (see each repository's `LICENSE`). blocra-research has no licence file yet.

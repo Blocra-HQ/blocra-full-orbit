@@ -1,0 +1,69 @@
+# BlocRA, the whole stack on one machine: ./run.sh (or docker compose up --build)
+#
+#   frontend  http://localhost:8080   (Vite preview, /api proxied to the backend)
+#   backend   http://localhost:5000   (Rust API; SQLite on the blocra-data volume)
+#   Other ports: BLOCRA_WEB_PORT / BLOCRA_API_PORT in .env.
+#
+# Both are built straight from the public GitHub repositories, so this folder
+# is all you need. Set BLOCRA_REF to build another branch or tag.
+# The analytics store starts from seed/analytics-seed.db.gz: 100 real Stellar
+# mainnet ledgers (see seed/README.md).
+name: blocra
+
+services:
+  backend:
+    build:
+      context: https://github.com/Blocra-HQ/blocra-backend.git#${BLOCRA_REF:-main}
+    # Optional settings (sign-in, AI, signing key, ADMIN_EMAILS...) come from
+    # .env only when you set them; see .env.example.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?run ./run.sh once, or set JWT_SECRET in .env}
+      BLOCRA_CREDENTIALS_KEY: ${BLOCRA_CREDENTIALS_KEY:?run ./run.sh once, or set BLOCRA_CREDENTIALS_KEY in .env}
+      PUBLIC_URL: http://localhost:${BLOCRA_WEB_PORT:-8080}
+      CORS_ORIGIN: http://localhost:${BLOCRA_WEB_PORT:-8080}
+      DATABASE_URL: sqlite:/app/data/blocra.db?mode=rwc
+      ANALYTICS_DATABASE_URL: sqlite:/app/data/analytics.db?mode=rwc
+      ANALYTICS_COLLECT: ${ANALYTICS_COLLECT:-false}
+      STELLAR_NETWORK: mainnet
+      ENABLED_CHAINS: stellar
+      RUST_LOG: ${RUST_LOG:-info}
+    # Unpack the seed into the data volume the first time, then start as usual.
+    entrypoint: ["/bin/sh", "-c", "mkdir -p /app/data && [ -f /app/data/analytics.db ] || gunzip -c /seed/analytics-seed.db.gz > /app/data/analytics.db; exec /usr/local/bin/docker-entrypoint.sh"]
+    volumes:
+      - blocra-data:/app/data
+      - ./seed:/seed:ro
+    ports:
+      - "${BLOCRA_API_PORT:-5000}:5000"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5000 && printf 'GET /api/health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q OK <&3"]
+      interval: 5s
+      retries: 30
+
+  frontend:
+    build:
+      context: https://github.com/Blocra-HQ/blocra-frontend.git#${BLOCRA_REF:-main}
+      dockerfile_inline: |
+        FROM node:22-bookworm-slim
+        WORKDIR /app
+        COPY package.json package-lock.json ./
+        RUN npm ci --ignore-scripts --no-audit --no-fund
+        COPY . .
+        RUN npx vite build
+        ENV BACKEND_PROXY_TARGET=http://backend:5000
+        EXPOSE 8080
+        CMD ["npx", "vite", "preview", "--host", "0.0.0.0", "--port", "8080", "--strictPort"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${BLOCRA_WEB_PORT:-8080}:8080"
+
+  # The demo merchant (testnet shop with its own Postgres) joins here once its
+  # repository is published; until then run it from its own folder:
+  #   docker compose -f ../blocra-demo-merchant/docker-compose.yml up
+
+volumes:
+  blocra-data:
