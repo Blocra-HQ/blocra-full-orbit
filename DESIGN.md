@@ -104,7 +104,8 @@ Tailwind exposes these as `text-sys-blue`, `bg-sys-green/15` and so on.
 
 ## 4. Space, shape, depth and glass
 
-- **Spacing:** a 4 px base. Gutters are 16, 24 and 32 px. Content is at most 1600 px wide.
+- **Spacing:** a 4 px base. Gutters are 16 and 20 px; the page gutter beside the sidebar is 20 px.
+- **Page width:** content fills the space beside the sidebar at every width, with no cap. Every app page renders inside `<Page>` (`src/components/layout/Page.tsx`), which owns the padding. Pages never centre themselves in a capped box (`mx-auto` + `max-w-4xl` or wider); only empty states and the landing, sign-in and 404 pages may centre. Long-form reading (the Book) caps the text at about 72 characters but sits it beside its navigation, with the spare width used for an "On this page" list. CI enforces this with `npm run check:layout` (owner feedback, 24 Dec: "too much space … screen is wasting").
 - **Radius:**
   - 18 px for panels;
   - 12 px for inner panels;
