@@ -59,6 +59,13 @@ Branches: since 23 Dec (owner decision) frontend and backend push to `main`, and
   - [x] Browser checks, all green on frontend `042b7e1`: auth 30/30, axe 0 serious/critical, UI audit 0 problems (7 widths × 2 themes), crawler 0 problems over 60 pages and 93 buttons (frontend `af41c5d`..`98cf04e`)
   - [x] Submission README, AGENTS.md, one-command docker demo with a real mainnet seed, contact sheet (`2483dff`, `28310f9`)
   - [x] Live: new backend deployed on Render (46 API paths); Google sign-in configured and published; Privacy and Terms pages (frontend `e0a9e9f`)
+  - [x] Developer tools: SDK 63 unit tests + lockfile fix (CI was red, `6be0aea`); the CLI verifies a report downloaded from the live app and rejects a copy with one number changed (25 Dec)
+  - [x] Overview figures checked against Horizon: the last 12 ledgers match exactly (4,370 transactions, 3,268 succeeded); Average fee now over the same 60 ledgers (frontend `8da4f84`)
+  - [x] Reports: Download PDF first; Email PDF to up to 3 addresses for signed-in users (backend `ed05971`, frontend `8da4f84`); needs an email provider on Render
+  - [x] Published report #3 on the testnet registry (tx `eade4691…`); README lists every contract id and tx hash (all resolve on testnet)
+  - [x] `DEMO_VIDEO.md`: 2-minute script
+  - [ ] One-command demo shows the Demo Merchant Proof Report (W12, in progress)
+  - [ ] Owner: real sign-in with Google and GitHub on the live site; phone check
 
 ## Decisions
 
