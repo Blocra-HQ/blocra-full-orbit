@@ -15,7 +15,7 @@ BlocRA is an analytics product for Stellar. It reads every mainnet ledger, lets 
 
 The API runs on Render's free plan. The first request after a quiet spell can take about a minute while it wakes up, and its stored data starts again after each restart (no paid disk).
 
-## Run it yourself (one command)
+## How to run (one command)
 
 Needs Docker with Compose v2.
 
@@ -98,14 +98,14 @@ Set in `.env` (see `.env.example`). Only the first two are required.
 
 | | |
 |---|---|
-| **Real** | Mainnet ledgers and every chart built from them; sign-in with GitHub (live) and Google (code done, client not configured on the live site yet); projects, sources, API keys and owner verification; the SQL editor; the testnet registry contract. |
+| **Real** | Mainnet ledgers and every chart built from them; sign-in with GitHub and Google (both live); projects, sources, API keys and owner verification; the SQL editor; the testnet registry contract. |
 | **Testnet / demo** | Report signing and anchoring, the demo merchant and its payments. These are labelled as testnet in the app. |
 | **Mocked in tests only** | OAuth providers (`scripts/mock_oauth.py`) and the AI model (prompt-injection test). Nothing mocked is shipped. |
-| **Unfinished** | The SDK isn't on npm yet; emailing a report needs a Resend key; the AI analyst needs an AI provider on the server (off on the live site until set); project ownership is checked against the stored contract admin, not the deployer; the free hosting plan has no disk, so accounts reset when the server restarts. |
+| **Unfinished** | The SDK isn't on npm yet; emailing a report as a PDF needs a Resend key on the server; the AI analyst needs an AI provider on the server (off on the live site until set); project ownership is checked against the stored contract admin, not the deployer; the free hosting plan has no disk, so accounts reset when the server restarts. |
 
 ## Built before Full Orbit
 
-From git history (author dates, up to 21 Dec 2026):
+From git history (author dates, before submissions opened on 14 Dec 2026; there are no commits between 6 and 21 Dec):
 
 | Repository | Commits | Dates |
 |---|---|---|
@@ -119,14 +119,14 @@ This includes the ledger collector and analytics store, the network, contract an
 
 ## Built during Full Orbit
 
-From 22 Dec 2026 (commit counts as of 25 Dec 2026; updated again at submission):
+From 14 Dec 2026, when submissions opened (commit counts as of 26 Dec 2026; updated again at submission):
 
 | Repository | Commits |
 |---|---|
-| blocra-frontend | 58 |
-| blocra-backend | 42 |
+| blocra-frontend | 78 |
+| blocra-backend | 50 |
 | blocra-cli | 2 |
-| blocra-sdk (new) | 2 |
+| blocra-sdk (new) | 4 |
 | blocra-demo-merchant (new) | 4 |
 
 - Stellar-only build; sign-in with Google and GitHub (PKCE), cookie sessions, CSRF protection and security headers
