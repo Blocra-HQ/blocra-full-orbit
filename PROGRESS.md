@@ -2,7 +2,7 @@
 
 Deadline: 29 December 2026, 20:00 UTC (21:00 WAT). Submit by 14:00 UTC. The last 36 hours are kept for Step 7.
 
-Branches: since 23 Dec (owner decision) frontend and backend push to `main` only. Steps 4–7 run in parallel workstreams; see `WORKPLAN.md`.
+Branches: since 23 Dec (owner decision) frontend and backend push to `main`, and the deployed branch `full-orbit` is fast-forwarded to it on every push. Steps 4–7 run in parallel workstreams; see `WORKPLAN.md`.
 
 ## Steps
 
@@ -44,18 +44,21 @@ Branches: since 23 Dec (owner decision) frontend and backend push to `main` only
   - [x] Projects pages: sources, ownership, keys, metrics, settings (frontend `72408d9`, `b0c6d73`, `8d91196`)
   - [x] `@blocra/sdk` + `@blocra/react` (Blocra-HQ/blocra-sdk, 63 unit tests, integration 5/5 against backend main); not on npm yet
   - [ ] Contract ownership by deployer (only stored admin today); GitHub private members/collaborators not visible without a token
-- [ ] **5. Proof Reports, Verified Reports, Agent Payments, demo projects**
+- [x] **5. Proof Reports, Verified Reports, Agent Payments, demo projects** (owner items left: email)
   - [x] Proof Report engine: quarters/months/years/custom, chart grammar with rules, reconciliation with drill-down, share links, signing, `/api/v1/reports` (backend `654a077`..`5d14c8f`, 144 tests)
   - [x] Reconciliation per order with an underpaid bucket and a "reporting began" boundary (backend `2ebf482`); Demo Merchant: 3 matched, 1 failed, 1 missing, 1 underpaid, 1 unrecorded
   - [x] Proof Report, Verified Reports and Agent Payments pages (frontend `9e7d8e4`, `9a5e49b`, `3f18b32`, `e413b22`)
   - [x] Agent Payments: facilitator registry with evidence, x402/MPP detection with confidence, daily signed snapshots (backend `c162bda`..`b286f43`); first testnet snapshot tx `e59e0ba7f4b110ec9ed812028b77d999beb2484eb2b76ec8b27f94abf354883b` (test key, 30 ledgers); 0 agent payments found over 352 mainnet ledgers
   - [x] Demo Merchant (Blocra-HQ/blocra-demo-merchant): real testnet USDC, Postgres, SDK, deliberate cases
-  - [ ] Final Proof Report screenshots (December, corrected figures) in `audit/step5/`
+  - [x] Final Proof Report screenshots (December, corrected figures) in `audit/step5/`
   - [ ] Email: needs `RESEND_API_KEY` + `EMAIL_FROM` from the owner
 - [x] **6. The Book** (24 Dec): 20 chapters at `/book`, search, progress, Try it, API reference from OpenAPI, `check:book` in CI, all SQL examples tested live (frontend `ab0e9a1`..`8806f92`)
-- [ ] **7. Quality gate and submission** (in progress: W10)
+- [x] **7. Quality gate and submission** (25 Dec; final counts and the public repo at submission)
   - [x] `check:layout` in CI: every page uses `<Page>` and fills the width (frontend `73c2de3`)
-  - [ ] Crawler, ui-audit (7 widths × 2 themes), axe, auth E2E, security tests, contact sheet, submission README, docker compose
+  - [x] Security E2E in backend CI: 81 checks, plus a fixed cross-user widget-delete bug (backend `4fdc5a4`..`acb923b`)
+  - [x] Browser checks, all green on frontend `042b7e1`: auth 30/30, axe 0 serious/critical, UI audit 0 problems (7 widths × 2 themes), crawler 0 problems over 60 pages and 93 buttons (frontend `af41c5d`..`98cf04e`)
+  - [x] Submission README, AGENTS.md, one-command docker demo with a real mainnet seed, contact sheet (`2483dff`, `28310f9`)
+  - [x] Live: new backend deployed on Render (46 API paths); Google sign-in configured and published; Privacy and Terms pages (frontend `e0a9e9f`)
 
 ## Decisions
 

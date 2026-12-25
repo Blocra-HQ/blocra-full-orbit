@@ -92,7 +92,7 @@ Set in `.env` (see `.env.example`). Only the first two are required.
 | **Real** | Mainnet ledgers and every chart built from them; sign-in with GitHub (live) and Google (code done, client not configured on the live site yet); projects, sources, API keys and owner verification; the SQL editor; the testnet registry contract. |
 | **Testnet / demo** | Report signing and anchoring, the demo merchant and its payments. These are labelled as testnet in the app. |
 | **Mocked in tests only** | OAuth providers (`scripts/mock_oauth.py`) and the AI model (prompt-injection test). Nothing mocked is shipped. |
-| **Unfinished** | _Filled in at submission from PROGRESS.md._ |
+| **Unfinished** | The SDK isn't on npm yet; emailing a report needs a Resend key; the AI analyst needs an AI provider on the server (off on the live site until set); project ownership is checked against the stored contract admin, not the deployer; the free hosting plan has no disk, so accounts reset when the server restarts. |
 
 ## Built before Full Orbit
 
@@ -110,13 +110,15 @@ This includes the ledger collector and analytics store, the network, contract an
 
 ## Built during Full Orbit
 
-From 22 Dec 2026 (commit counts as of 24 Dec 2026; final numbers at submission):
+From 22 Dec 2026 (commit counts as of 25 Dec 2026; updated again at submission):
 
 | Repository | Commits |
 |---|---|
-| blocra-frontend | 35 |
-| blocra-backend | 27 |
+| blocra-frontend | 58 |
+| blocra-backend | 42 |
 | blocra-cli | 2 |
+| blocra-sdk (new) | 2 |
+| blocra-demo-merchant (new) | 4 |
 
 - Stellar-only build; sign-in with Google and GitHub (PKCE), cookie sessions, CSRF protection and security headers
 - A new design system and Power BI-style charts across the app
