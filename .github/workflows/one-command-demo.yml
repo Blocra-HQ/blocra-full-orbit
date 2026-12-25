@@ -1,0 +1,35 @@
+# Runs the one-command demo on a fresh machine and records how long it takes
+# from `./run.sh` to the printed Demo Merchant Proof Report link.
+name: One-command demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: ./run.sh (timed, no images cached)
+        run: |
+          start=$(date +%s)
+          ./run.sh 2>&1 | tee run.log
+          took=$(( $(date +%s) - start ))
+          echo "took=${took}s"
+          grep -q "Demo Merchant Proof Report: http" run.log
+          link=$(grep -o 'http://localhost:[0-9]*/r/[A-Za-z0-9_-]*' run.log | tail -1)
+          code=$(curl -s -o report.html -w '%{http_code}' "$link")
+          echo "report page: $code"
+          test "$code" = 200
+          {
+            echo "### One-command demo"
+            echo ""
+            echo "- From \`./run.sh\` to the report link: **${took} s** ($(( took / 60 )) min $(( took % 60 )) s)"
+            echo "- Report page: HTTP $code"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail 200

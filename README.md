@@ -25,7 +25,15 @@ Needs Docker with Compose v2.
 
 The first run writes `.env` with fresh random secrets, then builds the backend and frontend from the public repositories and starts them. Open http://localhost:8080 when it prints `ready` (the first build compiles Rust and takes several minutes). The analytics store starts from **real mainnet data** in `seed/` (100 ledgers, see [seed/README.md](seed/README.md)).
 
-Stop it with `docker compose down`. Add `-v` to delete the data volume as well.
+It then prints a link like this:
+
+```
+Demo Merchant Proof Report: http://localhost:8080/r/<token>
+```
+
+That is the **DEMO** Merchant: a small shop on Stellar **testnet** ([blocra-demo-merchant](https://github.com/Blocra-HQ/blocra-demo-merchant)). Compose starts its Postgres with the orders from its real 24 Dec 2026 testnet run (`seed/demo-merchant/`). The backend seeds a labelled DEMO user and the project "Demo Merchant (testnet)", builds the 2026-12 Proof Report from testnet Horizon, and shares it. The reconciliation shows 3 matched, 1 failed, 1 missing, 1 underpaid and 1 unrecorded payment; the transaction hashes are in the table above. Skip the demo with `BLOCRA_DEMO_SEED=0 ./run.sh`.
+
+Stop it with `docker compose down`. Add `-v` to delete the data volumes as well.
 
 ### Without Docker
 

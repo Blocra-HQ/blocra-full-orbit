@@ -17,6 +17,10 @@ How to work on BlocRA without breaking it. Humans: this applies to you too.
 6. **Ownership checks.** Another user's resource answers **404, never 403**, so ids can't be probed. Every new route that takes an id gets a case in `blocra-backend/scripts/e2e_security.py`.
 7. **SQL from users or the AI** runs only through the read-only, time-limited path. The AI has no tools that write, sign or send.
 
+## The one-command demo
+
+`./run.sh` starts the backend, the frontend and the DEMO Merchant's Postgres (`seed/demo-merchant/`), then prints `Demo Merchant Proof Report: http://localhost:8080/r/<token>`. The backend seeds the demo itself when `BLOCRA_DEMO_SEED=1` (`blocra-backend/src/services/demo_seed.rs`, events in `src/demo/demo_merchant.json`). It refuses to run on Render, and it never invents data: the events and orders come from the merchant's real 24 Dec 2026 testnet run, and the report reads payments live from testnet Horizon. If you rerun the scenario, regenerate both files from the new run; don't edit the hashes by hand.
+
 ## Checks before you push
 
 Backend:
