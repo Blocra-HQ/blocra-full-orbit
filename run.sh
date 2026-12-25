@@ -13,7 +13,16 @@ fi
 for k in JWT_SECRET BLOCRA_CREDENTIALS_KEY DEMO_MERCHANT_DB_PASSWORD BLOCRA_READER_PASSWORD; do
   grep -q "^$k=." .env || echo "$k=$(rand)" >> .env
 done
-docker compose up --build -d "$@"
+# Ready-built images from ghcr.io by default; ./run.sh --build compiles from
+# the public repositories instead (slow: Rust and npm, 10-20 minutes).
+if [ "${1:-}" = "--build" ]; then
+  shift
+  docker compose up --build -d "$@"
+else
+  # If a pull fails (offline, registry down), up builds from source.
+  docker compose pull --quiet backend frontend demo-merchant-db || echo "Pull failed; building from source instead."
+  docker compose up -d "$@"
+fi
 WEB=$(grep -s "^BLOCRA_WEB_PORT=" .env | cut -d= -f2); WEB=${BLOCRA_WEB_PORT:-${WEB:-8080}}
 API=$(grep -s "^BLOCRA_API_PORT=" .env | cut -d= -f2); API=${BLOCRA_API_PORT:-${API:-5000}}
 echo "Waiting for BlocRA..."
