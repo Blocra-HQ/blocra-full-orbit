@@ -11,6 +11,7 @@ BlocRA is an analytics product for Stellar. It reads every mainnet ledger, lets 
 | App | https://blocra-app.vercel.app |
 | API | https://blocra-backend.onrender.com (health: `/api/health`, OpenAPI: `/api/openapi.json`) |
 | Book (docs) | https://blocra-app.vercel.app/book |
+| Progress, decisions, design | [PROGRESS.md](PROGRESS.md) · [DESIGN.md](DESIGN.md) · [AUDIT.md](AUDIT.md) · [SECURITY.md](SECURITY.md) |
 
 The API runs on Render's free plan. The first request after a quiet spell can take about a minute while it wakes up, and its stored data starts again after each restart (no paid disk).
 
@@ -73,9 +74,9 @@ Set in `.env` (see `.env.example`). Only the first two are required.
 |---|---|---|
 | Report registry | [`CD7UABTKAOO2EZ2A543GIIHQED6PPMIPK2NU47W5GKCRDJ26UPZ45CPW`](https://stellar.expert/explorer/testnet/contract/CD7UABTKAOO2EZ2A543GIIHQED6PPMIPK2NU47W5GKCRDJ26UPZ45CPW) | Deployed before Full Orbit |
 | Report signing key | `GB5HEBP2MFNHUPV6RM3GZRLWMUAPMAJ7CL63WHFW65RKYKZMYKTZMCKT` (also served at `/api/attestation/key`) | Live |
-| Proof Report anchor transactions | _to fill when Proof Reports are published (Step 5)_ | Pending |
-| Agent Payments snapshot transactions | _to fill (Step 5, Agent Payments)_ | Pending |
-| Demo merchant payments | _to fill (Step 5, demo merchant)_ | Pending |
+| Published report #3: today's 7-day Traction Report for contract `CDL74R…IGWA`, file sha256 `e4ef9d5f…09fe` | [`eade4691b0…`](https://stellar.expert/explorer/testnet/tx/eade4691b0eb2104ca46d11bd9f93e4716c36e5ef4379adab43c31f187783f8b) | Published 25 Dec 2026; drop the `.json` on [Verify](https://blocra-app.vercel.app/verify) to see it found |
+| First daily Agent Payments snapshot (test key, 30 ledgers) | [`e59e0ba7f4…`](https://stellar.expert/explorer/testnet/tx/e59e0ba7f4b110ec9ed812028b77d999beb2484eb2b76ec8b27f94abf354883b) | 24 Dec 2026 |
+| Demo merchant payments (testnet USDC) | settled [`dffe1e9c37…`](https://stellar.expert/explorer/testnet/tx/dffe1e9c37530b2109b3eb3bba3476d265bb01b37065c20cf2e547d68c47784a), [`831144cf68…`](https://stellar.expert/explorer/testnet/tx/831144cf687fd633647de6f7b197e3bb34ac93eac606aacff6d112435dc9ddc1), [`b87b5e76a0…`](https://stellar.expert/explorer/testnet/tx/b87b5e76a04521ef88f0b7692e280d4aecbe5f410062bdd2a6fcef618af4ac4d); unrecorded [`0141de8dc9…`](https://stellar.expert/explorer/testnet/tx/0141de8dc9c653c58b089e74c30d1e89a4ab0d2800020fc530be81cfc78811df); failed on purpose [`68eb9e52c0…`](https://stellar.expert/explorer/testnet/tx/68eb9e52c060298ab78da6847fe12990dc4d1d7577573f7e9b26d730ee97911f); underpaid (10 of 12) [`d4fa79ed8a…`](https://stellar.expert/explorer/testnet/tx/d4fa79ed8aeefc2b5e4254b9b783dc9e75e3f906dcfd80a7049ffa9d915b063a) | 24 Dec 2026; the full list with each case is in [blocra-demo-merchant](https://github.com/Blocra-HQ/blocra-demo-merchant#readme) |
 
 ## Methodology
 
