@@ -8,6 +8,10 @@
 # is all you need. Set BLOCRA_REF to build another branch or tag.
 # The analytics store starts from seed/analytics-seed.db.gz: 100 real Stellar
 # mainnet ledgers (see seed/README.md).
+#
+# DEMO: the Demo Merchant's Postgres (seed/demo-merchant/) and a seeded DEMO
+# project whose 2026-12 Proof Report reconciles the merchant's real testnet
+# payments. ./run.sh prints its share link. Set BLOCRA_DEMO_SEED=0 to skip.
 name: blocra
 
 services:
@@ -30,6 +34,12 @@ services:
       STELLAR_NETWORK: mainnet
       ENABLED_CHAINS: stellar
       RUST_LOG: ${RUST_LOG:-info}
+      BLOCRA_DEMO_SEED: ${BLOCRA_DEMO_SEED:-1}
+      BLOCRA_DEMO_PG_HOST: demo-merchant-db
+      BLOCRA_DEMO_PG_PASSWORD: ${BLOCRA_READER_PASSWORD:?run ./run.sh once, or set BLOCRA_READER_PASSWORD in .env}
+    depends_on:
+      demo-merchant-db:
+        condition: service_healthy
     # Unpack the seed into the data volume the first time, then start as usual.
     entrypoint: ["/bin/sh", "-c", "mkdir -p /app/data && [ -f /app/data/analytics.db ] || gunzip -c /seed/analytics-seed.db.gz > /app/data/analytics.db; exec /usr/local/bin/docker-entrypoint.sh"]
     volumes:
@@ -61,9 +71,24 @@ services:
     ports:
       - "${BLOCRA_WEB_PORT:-8080}:8080"
 
-  # The demo merchant (testnet shop with its own Postgres) joins here once its
-  # repository is published; until then run it from its own folder:
-  #   docker compose -f ../blocra-demo-merchant/docker-compose.yml up
+  # DEMO Merchant database (Blocra-HQ/blocra-demo-merchant): its schema, the
+  # orders of its 24 Dec 2026 testnet run, and the read-only role BlocRA uses.
+  demo-merchant-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: demo_merchant
+      POSTGRES_USER: demo_merchant
+      POSTGRES_PASSWORD: ${DEMO_MERCHANT_DB_PASSWORD:?run ./run.sh once, or set DEMO_MERCHANT_DB_PASSWORD in .env}
+      BLOCRA_READER_PASSWORD: ${BLOCRA_READER_PASSWORD:?run ./run.sh once, or set BLOCRA_READER_PASSWORD in .env}
+    volumes:
+      - demo-merchant-db:/var/lib/postgresql/data
+      - ./seed/demo-merchant/init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+      - ./seed/demo-merchant:/demo-merchant:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo_merchant -d demo_merchant"]
+      interval: 3s
+      retries: 30
 
 volumes:
   blocra-data:
+  demo-merchant-db:
