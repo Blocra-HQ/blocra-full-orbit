@@ -23,7 +23,7 @@ Needs Docker with Compose v2.
 ./run.sh
 ```
 
-The first run writes `.env` with fresh random secrets, then builds the backend and frontend from the public repositories and starts them. Open http://localhost:8080 when it prints `ready` (the first build compiles Rust and takes several minutes). The analytics store starts from **real mainnet data** in `seed/` (100 ledgers, see [seed/README.md](seed/README.md)).
+The first run writes `.env` with fresh random secrets, pulls the ready-built images from `ghcr.io/blocra-hq` and starts them. On a fresh machine it reaches the printed report link in about **30 seconds** ([measured in CI](https://github.com/Blocra-HQ/blocra-full-orbit/actions/workflows/one-command-demo.yml) on every push). `./run.sh --build` compiles from the public repositories instead (Rust and npm, 10 to 20 minutes). The analytics store starts from **real mainnet data** in `seed/` (100 ledgers, see [seed/README.md](seed/README.md)).
 
 It then prints a link like this:
 
