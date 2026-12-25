@@ -82,7 +82,7 @@ Each with a one-line reason.
 - **Signing key for local tests** is generated with the repo's own script into the scratch env file and never printed.
 
 - **Local Playwright substitute.** Screens are captured with headless Chrome driven over CDP from Python. The Chrome extension opens pages but can't screenshot or click them here, and npm was too slow to fetch Playwright.
-- **Commit identity.** All repos commit as `Ndifreke000 <ndifrekemkpanam@gmail.com>` (repo-local config). The machine's global identity is a placeholder (`you@example.com`).
+- **Commit identity.** All repos commit as `Ndifreke000` (repo-local config). The machine's global identity is a placeholder (`you@example.com`).
 - **Outfit kept** as the UI typeface: geometric with rounded ends like the logo blocks, already loaded. JetBrains Mono added for figures.
 - **Placeholders for unbuilt pages** (Projects, Agent Payments, Verified Reports) say plainly what is being built, rather than showing invented data.
 - **Freighter → Varial:** `freighter.app` now redirects to `varialwallet.com`, so links point there.
