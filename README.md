@@ -133,12 +133,12 @@ This includes the ledger collector and analytics store, the network, contract an
 
 ## Built during Full Orbit
 
-From 14 Dec 2026, when submissions opened (commit counts as of 26 Dec 2026; updated again at submission):
+From 14 Dec 2026, when submissions opened (commit counts as of 26 Dec 2026, 03:40 WAT; updated again at submission):
 
 | Repository | Commits |
 |---|---|
-| blocra-frontend | 78 |
-| blocra-backend | 50 |
+| blocra-frontend | 85 |
+| blocra-backend | 53 |
 | blocra-cli | 2 |
 | blocra-sdk (new) | 4 |
 | blocra-demo-merchant (new) | 4 |
