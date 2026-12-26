@@ -19,8 +19,13 @@ if [ "${1:-}" = "--build" ]; then
   shift
   docker compose up --build -d "$@"
 else
-  # If a pull fails (offline, registry down), up builds from source.
-  docker compose pull --quiet backend frontend demo-merchant-db || echo "Pull failed; building from source instead."
+  # Retry: a dropped connection mid-download shouldn't mean a 20-minute build.
+  n=0
+  until docker compose pull --quiet backend frontend demo-merchant-db; do
+    n=$((n + 1))
+    if [ $n -ge 3 ]; then echo "Pull failed 3 times; building from source instead (or retry later)."; break; fi
+    echo "Pull failed; retrying ($n/3)..."; sleep 5
+  done
   docker compose up -d "$@"
 fi
 WEB=$(grep -s "^BLOCRA_WEB_PORT=" .env | cut -d= -f2); WEB=${BLOCRA_WEB_PORT:-${WEB:-8080}}
