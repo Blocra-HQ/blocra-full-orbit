@@ -31,7 +31,7 @@ It then prints a link like this:
 Demo Merchant Proof Report: http://localhost:8080/r/<token>
 ```
 
-That is the **DEMO** Merchant: a small shop on Stellar **testnet** ([blocra-demo-merchant](https://github.com/Blocra-HQ/blocra-demo-merchant)). Compose starts its Postgres with the orders from its real 24 Dec 2026 testnet run (`seed/demo-merchant/`). The backend seeds a labelled DEMO user and the project "Demo Merchant (testnet)", builds the 2026-12 Proof Report from testnet Horizon, and shares it. The reconciliation shows 3 matched, 1 failed, 1 missing, 1 underpaid and 1 unrecorded payment; the transaction hashes are in the table above. Skip the demo with `BLOCRA_DEMO_SEED=0 ./run.sh`.
+That is the **DEMO** Merchant: a small shop on Stellar **testnet** ([blocra-demo-merchant](https://github.com/Blocra-HQ/blocra-demo-merchant)). Compose starts its Postgres with the orders from its real 24 Dec 2026 testnet run (`seed/demo-merchant/`). The backend seeds a labelled DEMO user and the project "Demo Merchant (testnet)", builds the 2026-12 Proof Report from testnet Horizon, and shares it. The reconciliation shows 3 matched, 1 failed, 1 missing, 1 underpaid and 1 unrecorded payment; the transaction hashes are in [Contracts and transactions](#contracts-and-transactions-stellar-testnet) below. Skip the demo with `BLOCRA_DEMO_SEED=0 ./run.sh`.
 
 Stop it with `docker compose down`. Add `-v` to delete the data volumes as well.
 
@@ -62,6 +62,7 @@ Set in `.env` (see `.env.example`). Only the first two are required.
 | `GOOGLE_CLIENT_ID` / `_SECRET`, `GITHUB_CLIENT_ID` / `_SECRET` | Sign-in. Without them, public pages still work and sign-in shows "not set up". |
 | `ADMIN_EMAILS` | Comma-separated verified emails that may open `/app/admin`. |
 | `AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY` | Any OpenAI-compatible endpoint for the AI analyst. Empty means the AI routes answer 503. |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Email a report as a PDF. Empty means the email button explains it isn't set up; download still works. |
 | `BLOCRA_SIGNING_SECRET` | Stellar secret seed used to sign reports. Empty means signed reports answer 503. **Testnet identity only.** |
 | `BLOCRA_REF` | Branch or tag of the repositories to build (default `main`). |
 | `BLOCRA_WEB_PORT`, `BLOCRA_API_PORT` | Host ports (default 8080 and 5000). |
@@ -74,6 +75,8 @@ Set in `.env` (see `.env.example`). Only the first two are required.
 | [blocra-backend](https://github.com/Blocra-HQ/blocra-backend) | Rust (Actix, sqlx) API, ledger collector, analytics store |
 | [blocra-contracts](https://github.com/Blocra-HQ/blocra-contracts) | Soroban report registry |
 | [blocra-cli](https://github.com/Blocra-HQ/blocra-cli) | `blocra` CLI and GitHub Action to verify reports |
+| [blocra-sdk](https://github.com/Blocra-HQ/blocra-sdk) | `@blocra/sdk` and `@blocra/react`: send app events, read metrics, verify signed reports (new in Full Orbit; not on npm yet) |
+| [blocra-demo-merchant](https://github.com/Blocra-HQ/blocra-demo-merchant) | The DEMO testnet shop whose payments the one-command demo reconciles (new in Full Orbit) |
 | [blocra-research](https://github.com/Blocra-HQ/blocra-research) | Methodology notes |
 
 ## Contracts and transactions (Stellar testnet)
@@ -85,6 +88,17 @@ Set in `.env` (see `.env.example`). Only the first two are required.
 | Published report #3: today's 7-day Traction Report for contract `CDL74R…IGWA`, file sha256 `e4ef9d5f…09fe` | [`eade4691b0…`](https://stellar.expert/explorer/testnet/tx/eade4691b0eb2104ca46d11bd9f93e4716c36e5ef4379adab43c31f187783f8b) | Published 25 Dec 2026; drop the `.json` on [Verify](https://blocra-app.vercel.app/verify) to see it found |
 | First daily Agent Payments snapshot (test key, 30 ledgers) | [`e59e0ba7f4…`](https://stellar.expert/explorer/testnet/tx/e59e0ba7f4b110ec9ed812028b77d999beb2484eb2b76ec8b27f94abf354883b) | 24 Dec 2026 |
 | Demo merchant payments (testnet USDC) | settled [`dffe1e9c37…`](https://stellar.expert/explorer/testnet/tx/dffe1e9c37530b2109b3eb3bba3476d265bb01b37065c20cf2e547d68c47784a), [`831144cf68…`](https://stellar.expert/explorer/testnet/tx/831144cf687fd633647de6f7b197e3bb34ac93eac606aacff6d112435dc9ddc1), [`b87b5e76a0…`](https://stellar.expert/explorer/testnet/tx/b87b5e76a04521ef88f0b7692e280d4aecbe5f410062bdd2a6fcef618af4ac4d); unrecorded [`0141de8dc9…`](https://stellar.expert/explorer/testnet/tx/0141de8dc9c653c58b089e74c30d1e89a4ab0d2800020fc530be81cfc78811df); failed on purpose [`68eb9e52c0…`](https://stellar.expert/explorer/testnet/tx/68eb9e52c060298ab78da6847fe12990dc4d1d7577573f7e9b26d730ee97911f); underpaid (10 of 12) [`d4fa79ed8a…`](https://stellar.expert/explorer/testnet/tx/d4fa79ed8aeefc2b5e4254b9b783dc9e75e3f906dcfd80a7049ffa9d915b063a) | 24 Dec 2026; the full list with each case is in [blocra-demo-merchant](https://github.com/Blocra-HQ/blocra-demo-merchant#readme) |
+
+## Check it yourself (about 2 minutes)
+
+1. `./run.sh` and open the printed report link: 7 testnet payments reconciled against your own backend's records, each with its transaction hash.
+2. Verify the published report #3 ([`examples/report-3.json`](examples/report-3.json), sha256 `e4ef9d5f…09fe`, anchored in the testnet transaction above) trusting only the public signing key:
+   ```sh
+   cargo install --git https://github.com/Blocra-HQ/blocra-cli --locked
+   blocra verify examples/report-3.json --key GB5HEBP2MFNHUPV6RM3GZRLWMUAPMAJ7CL63WHFW65RKYKZMYKTZMCKT   # ✓ VALID
+   ```
+   Or with the SDK: see [`examples/verify-sdk.mjs`](examples/verify-sdk.mjs) (prints VALID, then FAIL for a copy with one figure changed). You can also drop the file on [Verify](https://blocra-app.vercel.app/verify).
+3. Open [Network](https://blocra-app.vercel.app/app/network) or [Query Editor](https://blocra-app.vercel.app/app/query) on the live site: real mainnet ledgers, no account needed.
 
 ## Methodology
 
@@ -138,9 +152,11 @@ From 14 Dec 2026, when submissions opened (commit counts as of 26 Dec 2026; upda
 ## Quality gate
 
 - Backend: `cargo test`, `cargo clippy`, `scripts/e2e_auth.py` and `scripts/e2e_security.py` (cross-user isolation, CSRF, SQL writes, SSRF, API keys, AI prompt injection), `cargo audit` and gitleaks, all in CI.
-- Frontend: eslint, tsc, build, `npm audit` and gitleaks in CI. Browser checks are in `e2e/` (Playwright): sign-in flows, link and button crawler, UI audit and accessibility.
+- Frontend: eslint, tsc, build, `npm audit` and gitleaks in CI. Browser checks are in `e2e/` (Playwright): sign-in flows, link and button crawler, UI audit and accessibility. The crawler and accessibility checks also run against the live site after every push ([Live site checks](https://github.com/Blocra-HQ/blocra-frontend/actions/workflows/live-checks.yml)).
+- SDK: typecheck, build and 63 unit tests on Node 20, 22 and 24. CLI: tests on Linux, macOS and Windows.
+- This repository: [One-command demo](https://github.com/Blocra-HQ/blocra-full-orbit/actions/workflows/one-command-demo.yml) runs `./run.sh` on a fresh machine on every push and fails if the report link doesn't open.
 - Results and dates are in each repository's `SECURITY.md`. The audit screenshots are in `audit/`.
 
 ## Licence
 
-MIT for the frontend, backend, contracts and CLI (see each repository's `LICENSE`). blocra-research has no licence file yet.
+MIT for the frontend, backend, contracts, CLI and SDK (see each repository's `LICENSE`). blocra-research and blocra-demo-merchant have no licence file yet.
