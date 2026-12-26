@@ -75,7 +75,7 @@ Set in `.env` (see `.env.example`). Only the first two are required.
 | [blocra-backend](https://github.com/Blocra-HQ/blocra-backend) | Rust (Actix, sqlx) API, ledger collector, analytics store |
 | [blocra-contracts](https://github.com/Blocra-HQ/blocra-contracts) | Soroban report registry |
 | [blocra-cli](https://github.com/Blocra-HQ/blocra-cli) | `blocra` CLI and GitHub Action to verify reports |
-| [blocra-sdk](https://github.com/Blocra-HQ/blocra-sdk) | `@blocra/sdk` and `@blocra/react`: send app events, read metrics, verify signed reports (new in Full Orbit; not on npm yet) |
+| [blocra-sdk](https://github.com/Blocra-HQ/blocra-sdk) | `@blocra/sdk` and `@blocra/react`: send app events, read metrics, verify signed reports (new in Full Orbit; on npm: `npm install @blocra/sdk`) |
 | [blocra-demo-merchant](https://github.com/Blocra-HQ/blocra-demo-merchant) | The DEMO testnet shop whose payments the one-command demo reconciles (new in Full Orbit) |
 | [blocra-research](https://github.com/Blocra-HQ/blocra-research) | Methodology notes |
 
@@ -115,7 +115,7 @@ Set in `.env` (see `.env.example`). Only the first two are required.
 | **Real** | Mainnet ledgers and every chart built from them; sign-in with GitHub and Google (both live); projects, sources, API keys and owner verification; the SQL editor; the testnet registry contract. |
 | **Testnet / demo** | Report signing and anchoring, the demo merchant and its payments. These are labelled as testnet in the app. |
 | **Mocked in tests only** | OAuth providers (`scripts/mock_oauth.py`) and the AI model (prompt-injection test). Nothing mocked is shipped. |
-| **Unfinished** | The SDK isn't on npm yet; emailing a report as a PDF needs a Resend key on the server; the AI analyst needs an AI provider on the server (off on the live site until set); project ownership is checked against the stored contract admin, not the deployer; the free hosting plan has no disk, so accounts reset when the server restarts. |
+| **Unfinished** | Emailing a report as a PDF needs a Resend key on the server; the AI analyst needs an AI provider on the server (off on the live site until set); project ownership is checked against the stored contract admin, not the deployer; the free hosting plan has no disk, so accounts reset when the server restarts. |
 
 ## Built before Full Orbit
 
