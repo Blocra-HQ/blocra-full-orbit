@@ -97,7 +97,7 @@ Set in `.env` (see `.env.example`). Only the first two are required.
    cargo install --git https://github.com/Blocra-HQ/blocra-cli --locked
    blocra verify examples/report-3.json --key GB5HEBP2MFNHUPV6RM3GZRLWMUAPMAJ7CL63WHFW65RKYKZMYKTZMCKT   # ✓ VALID
    ```
-   Or with the SDK: see [`examples/verify-sdk.mjs`](examples/verify-sdk.mjs) (prints VALID, then FAIL for a copy with one figure changed). You can also drop the file on [Verify](https://blocra-app.vercel.app/verify).
+   Or with the SDK from npm: in `examples/`, run `npm install @blocra/sdk` then `node verify-sdk.mjs report-3.json` ([`verify-sdk.mjs`](examples/verify-sdk.mjs) prints VALID, then FAIL for a copy with one figure changed). You can also drop the file on [Verify](https://blocra-app.vercel.app/verify).
 3. Open [Network](https://blocra-app.vercel.app/app/network) or [Query Editor](https://blocra-app.vercel.app/app/query) on the live site: real mainnet ledgers, no account needed.
 
 ## Methodology
