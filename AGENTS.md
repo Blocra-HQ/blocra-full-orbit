@@ -4,7 +4,7 @@ How to work on BlocRA without breaking it. Humans: this applies to you too.
 
 ## Layout
 
-- This folder is the submission: README, compose file, seed data, plans (`WORKPLAN.md`, `PROGRESS.md`), design rules (`DESIGN.md`), audits (`AUDIT.md`, `audit/`) and the threat model.
+- This folder holds the README, the one-command demo (compose file, `run.sh`, seed data), design rules (`DESIGN.md`), the security policy and the threat model.
 - Code lives in the sibling repositories: `blocra-frontend`, `blocra-backend`, `blocra-contracts`, `blocra-cli`, `blocra-research`.
 
 ## Rules

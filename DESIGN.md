@@ -252,4 +252,4 @@ Never use gradient text or coloured glows on cards.
 - Every interactive element is reachable by keyboard and has a visible focus ring.
 - Touch targets are at least 44 px on touch screens.
 - Charts have an accessible summary (title plus a one-line description, e.g. "Calls rose 12% vs Q3"), and their data is available as a table.
-- axe-core shows zero serious or critical issues (Step 7 gate).
+- axe-core shows zero serious or critical issues.

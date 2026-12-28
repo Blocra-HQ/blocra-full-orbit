@@ -1,14 +1,14 @@
 # Threat model
 
-This covers the BlocRA site (`blocra-frontend`), the API (`blocra-backend`) and what is planned for Steps 4–5. It uses STRIDE per boundary, checked against the OWASP Top 10 (2025), the OWASP Top 10 for LLM Applications (2026) and RFC 9700 (OAuth security BCP).
+This covers the BlocRA site (`blocra-frontend`), the API (`blocra-backend`) and the project data sources, API keys and signed reports. It uses STRIDE per boundary, checked against the OWASP Top 10 (2025), the OWASP Top 10 for LLM Applications (2026) and RFC 9700 (OAuth security BCP).
 
 ## What we protect
 
 | Asset | Why it matters |
 |-------|----------------|
 | Accounts and sessions | Taking over an account exposes a project's private sources and lets the attacker publish reports in its name. |
-| Data-source credentials (Step 4) | Database passwords and API tokens for the user's own systems. |
-| API keys (Step 4) | Programmatic access to a project. |
+| Data-source credentials | Database passwords and API tokens for the user's own systems. |
+| API keys | Programmatic access to a project. |
 | The report-signing key | A forged signature would make false figures look verified. This is the most valuable secret. |
 | Report integrity | Reports are only worth something if their figures match the ledger and the user's own data. |
 | Availability of the shared query engine | One user's runaway query must not stall everyone else. |
@@ -21,7 +21,7 @@ Browser ──(HTTPS, same origin /api)──► Vercel rewrite ──► API (A
    │                                                     ├─► Google / GitHub OAuth
    │                                                     ├─► Stellar RPC / Horizon (public)
    │                                                     ├─► AI provider (prompt + read-only schema)
-   │                                                     └─► (Step 4) user REST APIs / Postgres
+   │                                                     └─► user REST APIs / Postgres (project sources)
    └─► Stellar RPC / Horizon (public, read)   └─► Varial wallet (signs challenges only)
 ```
 
@@ -40,16 +40,16 @@ Browser ──(HTTPS, same origin /api)──► Vercel rewrite ──► API (A
 | T9 | Query engine | **Denial of service:** runaway query | `sqlite3_interrupt` on timeout; 1,000-row cap; per-IP rate limits | Done |
 | T10 | AI (LLM01 prompt injection, LLM06 excessive agency) | Injected text in on-chain data or user input steering the model | The model has no write tools; its SQL runs only on the read-only, time-limited path; sign-in and rate limits | Done |
 | T11 | AI (LLM02 sensitive information disclosure) | The model leaking secrets | The prompt holds only the public schema, the user's messages and the data already shown on their page (capped in size); never credentials, keys or other users' data | Done |
-| T12 | Sources (Step 4) | **SSRF** through a user-supplied URL or database host | https only; private, loopback, link-local and metadata ranges refused after DNS resolution; redirects re-checked; timeouts | Planned |
-| T13 | Sources (Step 4) | **Information disclosure:** stored credentials leaked from a database dump | AES-256-GCM with a key from the environment and a random nonce; never returned by the API | Planned |
-| T14 | API keys (Step 4) | **Spoofing:** a leaked or guessed key | 256-bit random keys stored as hashes, shown once, scoped to a project, revocable | Planned |
-| T15 | Reports (Step 5) | **Tampering:** forged or edited report | Ed25519 signature over the canonical report JSON; the fingerprint recorded in the on-chain registry (testnet); public verify page | Partly done (signing exists) |
+| T12 | Sources | **SSRF** through a user-supplied URL or database host | https only; private, loopback, link-local and metadata ranges refused after DNS resolution; request pinned to the checked address; redirects not followed; timeouts | Done |
+| T13 | Sources | **Information disclosure:** stored credentials leaked from a database dump | AES-256-GCM with a key from the environment and a random nonce; never returned by the API | Done |
+| T14 | API keys | **Spoofing:** a leaked or guessed key | 256-bit random keys stored as hashes, shown once, scoped to a project, revocable | Done |
+| T15 | Reports | **Tampering:** forged or edited report | Ed25519 signature over the canonical report JSON; the fingerprint recorded in the on-chain registry (testnet); public verify page | Done |
 | T16 | Signing key | **Information disclosure** | Environment only; never logged; public key published at `/api/attestation/key` | Done |
 | T17 | Supply chain (OWASP A03:2025) | Malicious or vulnerable dependency, or a leaked secret in the repo | `--ignore-scripts`; `cargo audit` and `npm audit`; checksum-verified gitleaks; SHA-pinned Actions | Done |
 | T18 | Rate limits | **Spoofing** the client IP through `X-Forwarded-For` | Trusted only with `TRUST_PROXY`, rightmost hop only | Done |
 | T19 | Errors (A10:2025 mishandling of exceptional conditions) | Internal details leaking in error messages | Generic client messages; details logged on the server; fail closed when auth state is unknown | Done |
 | T20 | Wallet linking | **Spoofing** someone else's wallet | Signed, single-use, expiring challenge, verified against the Stellar public key; available only when signed in | Done |
-| T21 | Audit trail | **Repudiation** of security-relevant actions | Audit log of sign-ins, linking, keys, sources and publishing | Planned (Step 4) |
+| T21 | Audit trail | **Repudiation** of security-relevant actions | Audit log of sign-ins, linking, keys, sources and publishing | Planned |
 
 ## Accepted risks
 

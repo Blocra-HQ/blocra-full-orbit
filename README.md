@@ -11,7 +11,7 @@ BlocRA is an analytics product for Stellar. It reads every mainnet ledger, lets 
 | App | https://blocra-app.vercel.app |
 | API | https://blocra-backend.onrender.com (health: `/api/health`, OpenAPI: `/api/openapi.json`) |
 | Book (docs) | https://blocra-app.vercel.app/book |
-| Progress, decisions, design | [PROGRESS.md](PROGRESS.md) · [DESIGN.md](DESIGN.md) · [AUDIT.md](AUDIT.md) · [SECURITY.md](SECURITY.md) |
+| Design and security | [DESIGN.md](DESIGN.md) · [SECURITY.md](SECURITY.md) · [THREAT_MODEL.md](THREAT_MODEL.md) |
 
 The API runs on Render's free plan. The first request after a quiet spell can take about a minute while it wakes up, and its stored data starts again after each restart (no paid disk).
 
@@ -155,7 +155,7 @@ From 14 Dec 2026, when submissions opened (commit counts as of 26 Dec 2026, 03:4
 - Frontend: eslint, tsc, build, `npm audit` and gitleaks in CI. Browser checks are in `e2e/` (Playwright): sign-in flows, link and button crawler, UI audit and accessibility. The crawler and accessibility checks also run against the live site after every push ([Live site checks](https://github.com/Blocra-HQ/blocra-frontend/actions/workflows/live-checks.yml)).
 - SDK: typecheck, build and 63 unit tests on Node 20, 22 and 24. CLI: tests on Linux, macOS and Windows.
 - This repository: [One-command demo](https://github.com/Blocra-HQ/blocra-full-orbit/actions/workflows/one-command-demo.yml) runs `./run.sh` on a fresh machine on every push and fails if the report link doesn't open.
-- Results and dates are in each repository's `SECURITY.md`. The audit screenshots are in `audit/`.
+- Results and dates are in each repository's `SECURITY.md`.
 
 ## Licence
 
