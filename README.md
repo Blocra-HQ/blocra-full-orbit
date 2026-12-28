@@ -1,8 +1,14 @@
 # BlocRA: Stellar Hacks Full Orbit submission
 
-BlocRA is an analytics product for Stellar. It reads every mainnet ledger, lets anyone explore network activity, contracts and token flows without an account, and lets teams connect their own project (contracts, assets, APIs, databases and app events) to get a **Proof Report**: numbers anyone can re-check against the ledger, signed by BlocRA and anchored on Stellar.
+Teams on Stellar raise grants, close investors and sign partners on their numbers, and today those numbers are screenshots nobody can check. **BlocRA turns them into evidence.** It reads every closed mainnet ledger, matches it against a team's own records (contracts, assets, APIs, databases and app events), and produces a **Proof Report**: figures anyone can re-check against the ledger, signed by BlocRA and anchored on Stellar.
 
-**Who it is for:** Stellar builders who need to show real usage (to users, grant reviewers or investors), and analysts who want to query the network in SQL without running infrastructure.
+**Who it is for:**
+- **Stellar projects** proving traction to grant committees, investors and users.
+- **Payment apps and merchants** reconciling every recorded payment against the ledger, so failed, missing and underpaid payments show up early.
+- **Grant programs and investors** checking a team's claims in minutes, trusting only a public key.
+- **Developers and analysts** querying the network in SQL without running a node or an indexer.
+
+The two ways in are a **contract scan** (paste any Soroban contract id, no account needed) and the **SDK** (`npm install @blocra/sdk`, five lines to send events and verify reports).
 
 ## Live
 
