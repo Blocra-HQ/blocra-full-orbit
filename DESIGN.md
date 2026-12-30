@@ -220,7 +220,7 @@ Redone on 23 Dec after owner feedback: the scroll story's drawn charts looked AI
 
 - **Hero:** centred. "Blockchain analytics **you can prove.**", with the second phrase in solid system blue (no gradient text). One line of explanation, then "Get started free" and "Explore without an account".
 - **Live ledgers:** a small glass table of the latest real ledgers, marked Live. It is hidden when there are none.
-- **How it works:** four cards with icon squircles: Read every ledger, Turn it into charts, Match your own data, Publish proof.
+- **How it works:** four cards with icon squircles: Read the ledgers, Turn it into charts, Match your own data, Publish proof.
 - **Then:** Who it's for (icon cards), What's included, one call to action, and the footer.
 
 ## 10. Banned
