@@ -1,6 +1,6 @@
 # BlocRA: Stellar Hacks Full Orbit submission
 
-Teams on Stellar raise grants, close investors and sign partners on their numbers, and today those numbers are screenshots nobody can check. **BlocRA turns them into evidence.** It reads every closed mainnet ledger, matches it against a team's own records (contracts, assets, APIs, databases and app events), and produces a **Proof Report**: figures anyone can re-check against the ledger, signed by BlocRA and anchored on Stellar.
+Teams on Stellar raise grants, close investors and sign partners on their numbers, and today those numbers are screenshots nobody can check. **BlocRA turns them into evidence.** It reads mainnet ledgers as they close, matches them against a team's own records (contracts, assets, APIs, databases and app events), and produces a **Proof Report**: figures anyone can re-check against the ledger, signed by BlocRA and anchored on Stellar.
 
 **Who it is for:**
 - **Stellar projects** proving traction to grant committees, investors and users.
@@ -108,7 +108,7 @@ Set in `.env` (see `.env.example`). Only the first two are required.
 
 ## Methodology
 
-- **Collection.** The backend reads every closed mainnet ledger from Horizon and Stellar RPC and stores ledgers, transactions, operations, contract events and token transfers in an SQLite analytics store. It records which ledgers it holds, so every page can say exactly what it covers.
+- **Collection.** The backend reads mainnet ledgers from Horizon and Stellar RPC as they close and stores them with their transactions, operations, contract events and token transfers in an SQLite analytics store. It records which ledgers it holds, so every page can say exactly what it covers.
 - **Coverage first.** A number is shown with the ledger range it was computed from. Gaps are shown as gaps and are never filled by estimation.
 - **Querying.** User and AI SQL runs on a read-only connection with a time limit and a row cap.
 - **Proof Reports.** A report lists its inputs (ledger range, sources, queries). BlocRA signs it with its published key and anchors its hash in the testnet registry, so anyone can re-run the numbers and check the signature with the CLI.
